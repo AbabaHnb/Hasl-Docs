@@ -3,454 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hasl Executor — 官方 API 文档 · 调试器 · 沙箱与专属库指南</title>
-  <meta name="description" content="Hasl Executor Official Bilingual (ZH/EN) Luau API Reference, Dual-Mode Source & In-Game Debugger, 8-Bit Permission Sandbox & Atomic Rollback, and all 10 exclusive hasl_* libraries.">
+  <title>Hasl Documentation — Luau API, Debugger &amp; Sandbox Reference</title>
+  <meta name="description" content="Official bilingual (ZH/EN) Luau API documentation for Hasl Executor: Dual-Mode Debugger, 8-Bit Permission Sandbox, 10 exclusive hasl_* libraries, and full executor reference.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div style="display:flex;align-items:center;gap:10px">
-      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" data-i18n="menuBtn">☰ 目录</button>
-      <a class="brand" href="#top">
-        <span class="brand-logo">H</span>
+    <div class="topbar-left">
+      <button class="nav-btn menu-btn" id="menu-btn" type="button" aria-label="Menu">☰</button>
+      <a class="brand" href="#/introduction">
+        <span class="brand-mark">H</span>
         <span>Hasl Docs</span>
-        <span class="brand-badge" data-i18n="brandBadge">debUNC 100% · 10 独家库</span>
+        <span class="version-pill">v1.0</span>
       </a>
     </div>
 
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input id="global-search" class="search-input" type="search" placeholder="搜索任意 API、别名、hasl_* 方法（支持中英文）..." autocomplete="off">
-      <span class="search-kbd">Ctrl K</span>
-    </div>
+    <button class="search-trigger" id="search-trigger" type="button">
+      <span class="search-trigger-left">
+        <span>⌕</span>
+        <span id="search-trigger-label">搜索 API、别名或指南...</span>
+      </span>
+      <span class="kbd">Ctrl K</span>
+    </button>
 
-    <div class="topbar-actions">
-      <a class="icon-btn" href="API_REFERENCE.md" target="_blank" rel="noopener">Markdown</a>
-      <button class="icon-btn" id="lang-toggle" type="button" title="Switch Language / 切换语言">EN</button>
-      <button class="icon-btn" id="theme-toggle" type="button" title="Toggle Dark/Light Theme">☀️ 浅色</button>
+    <div class="topbar-right">
+      <a class="nav-btn md-link" href="API_REFERENCE.md" target="_blank" rel="noopener">Markdown</a>
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="active">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="nav-btn" id="theme-btn" type="button" aria-label="Toggle Theme">☀️</button>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="nav-group">
-        <div class="nav-title" data-i18n="navCore">核心特色指南</div>
-        <a class="nav-link active" href="#top"><span data-i18n="navOverview">概览与快速入口</span></a>
-        <a class="nav-link" href="#sandbox-guide"><span data-i18n="navSandbox">运行时沙箱与回滚</span><span class="nav-count">16</span></a>
-        <a class="nav-link" href="#debugger-guide"><span data-i18n="navDebugger">双模断点调试器</span><span class="nav-count">21</span></a>
-        <a class="nav-link" href="#watch-guide"><span data-i18n="navWatch">监视树与数据断点</span><span class="nav-count">7</span></a>
-        <a class="nav-link" href="#advanced-recipes"><span data-i18n="navAdvanced">高阶扩展库实战</span><span class="nav-count">7</span></a>
-      </div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar"></aside>
 
-      <div class="nav-group">
-        <div class="nav-title" data-i18n="navUnique">10 个专属 hasl_* 库</div>
-        <a class="nav-link" href="#hasl-sandbox"><span>hasl_sandbox</span><span class="nav-count">16</span></a>
-        <a class="nav-link" href="#hasl-debug"><span>hasl_debug</span><span class="nav-count">21</span></a>
-        <a class="nav-link" href="#hasl-watch"><span>hasl_watch</span><span class="nav-count">7</span></a>
-        <a class="nav-link" href="#hasl-profiler"><span>hasl_profiler</span><span class="nav-count">7</span></a>
-        <a class="nav-link" href="#hasl-snapshot"><span>hasl_snapshot</span><span class="nav-count">5</span></a>
-        <a class="nav-link" href="#hasl-hooks"><span>hasl_hooks</span><span class="nav-count">7</span></a>
-        <a class="nav-link" href="#hasl-http"><span>hasl_http</span><span class="nav-count">5</span></a>
-        <a class="nav-link" href="#hasl-gc"><span>hasl_gc</span><span class="nav-count">1</span></a>
-        <a class="nav-link" href="#hasl-probe"><span>hasl_probe</span><span class="nav-count">3</span></a>
-        <a class="nav-link" href="#hasl-dumper"><span>hasl_dumper</span><span class="nav-count">3</span></a>
-      </div>
-
-      <div class="nav-group">
-        <div class="nav-title" data-i18n="navApi">全量 API 参考 (14 类)</div>
-        <div id="nav-api-cats"></div>
-      </div>
-    </aside>
-
-    <main class="main" id="top">
-      <!-- Hero -->
-      <section class="hero">
-        <h1><span>Hasl Executor</span> <em style="font-style:normal" data-i18n="heroTitleSuffix">开发者与 API 完整手册</em></h1>
-        <p data-i18n-html="heroDesc"></p>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-val">450+</div>
-            <div class="stat-lbl" data-i18n="stat1">公开方法、别名与重载</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">10</div>
-            <div class="stat-lbl" data-i18n-html="stat2">独家 <code>hasl_*</code> 研发与逆向库</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">212/212</div>
-            <div class="stat-lbl" data-i18n="stat3">debUNC 100% · sUNC 全量回归通过</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">8-Bit</div>
-            <div class="stat-lbl" data-i18n="stat4">实时权限门禁 &amp; LIFO 原子回滚</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Feature Quick Nav -->
-      <section class="feature-grid">
-        <a class="feature-card" href="#sandbox-guide">
-          <span class="feature-tag tag-green">hasl_sandbox</span>
-          <h3 data-i18n="fc1Title">运行时沙箱与一键回滚</h3>
-          <p data-i18n="fc1Desc"></p>
-        </a>
-        <a class="feature-card" href="#debugger-guide">
-          <span class="feature-tag tag-blue">hasl_debug</span>
-          <h3 data-i18n="fc2Title">双模断点调试器</h3>
-          <p data-i18n="fc2Desc"></p>
-        </a>
-        <a class="feature-card" href="#unique-libs-section">
-          <span class="feature-tag tag-purple">10 × hasl_*</span>
-          <h3 data-i18n="fc3Title">全套独家工具库</h3>
-          <p data-i18n="fc3Desc"></p>
-        </a>
-        <a class="feature-card" href="#api-reference">
-          <span class="feature-tag tag-amber">Full Catalog</span>
-          <h3 data-i18n="fc4Title">全量可检索 API 手册</h3>
-          <p data-i18n-html="fc4Desc"></p>
-        </a>
-      </section>
-
-      <!-- Search Results Banner -->
-      <div class="search-results-banner" id="search-banner">
-        <span id="search-banner-text"></span>
-        <button class="copy-btn" id="search-clear" type="button" data-i18n="clearFilter" style="color:var(--text);border-color:var(--border-hi)">清空筛选</button>
-      </div>
-
-      <!-- PART 1: SANDBOX -->
-      <section class="doc-section" id="sandbox-guide">
-        <div class="section-head">
-          <h2 data-i18n-html="s1Head"></h2>
-          <span class="feature-tag tag-green" style="margin:0" data-i18n="s1Badge"></span>
-        </div>
-        <p class="section-sub" data-i18n-html="s1Sub"></p>
-
-        <div class="two-col">
-          <div class="card">
-            <h3 data-i18n="s1Mode1Title"></h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.9rem" data-i18n-html="s1Mode1Desc"></p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s1Mode2Title"></h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.9rem" data-i18n-html="s1Mode2Desc"></p>
-          </div>
-        </div>
-
-        <!-- Interactive Permission Mask Calculator -->
-        <div class="perm-calc">
-          <div class="perm-header">
-            <div>
-              <strong style="font-size:1rem" data-i18n="permCalcTitle"></strong>
-              <span style="margin-left:8px;font-family:var(--font-mono);color:var(--accent);font-weight:700" id="perm-mask-val">5 (0x05)</span>
-            </div>
-            <div class="perm-presets">
-              <button class="preset-btn" type="button" data-preset="5" data-i18n="presetSafe"></button>
-              <button class="preset-btn" type="button" data-preset="7" data-i18n="presetLocal"></button>
-              <button class="preset-btn" type="button" data-preset="39" data-i18n="presetLocalFs"></button>
-              <button class="preset-btn" type="button" data-preset="255" data-i18n="presetAll"></button>
-              <button class="preset-btn" type="button" data-preset="0" data-i18n="presetNone"></button>
-            </div>
-          </div>
-          <div class="perm-grid" id="perm-grid"></div>
-          <div class="perm-result">
-            <code id="perm-snippet" style="background:none;color:#86efac;padding:0"></code>
-            <button class="copy-btn" type="button" data-i18n="copyConfig">复制配置代码</button>
-          </div>
-        </div>
-
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeSandboxTitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
--- 1. Enable Strict Sandbox with ReadScene(1) + CreateInstances(4) = 5
-hasl_sandbox.set_strict_mode(true)
-hasl_sandbox.set_default_perms(5)
-
--- 2. Inspect running scripts & tracked resource counts
-for _, s in ipairs(hasl_sandbox.list()) do
-    print(string.format(
-        "[#%d] %s | state=%s | perms=0x%02X | threads=%d conns=%d hooks=%d inst=%d blocked=%d",
-        s.id, s.name, s.state, s.perms, s.threads, s.connections, s.hooks, s.instances, s.blocked_count
-    ))
-end
-
--- 3. Audit blocked calls (Remote / HTTP / Hook / Filesystem)
-local sid = 3
-for _, ev in ipairs(hasl_sandbox.blocked_events(sid)) do
-    warn(string.format("[BLOCKED #%d] missing %s (%d): %s", ev.id, ev.perm_name, ev.perm, ev.detail))
-end
-
--- 4a. Trusted -> unlock live to PermAll (255) or promote_to_live(sid)
--- hasl_sandbox.unlock_live(sid)
-
--- 4b. Untrusted / done -> stop & atomically roll back all side effects
-local st = hasl_sandbox.stop_and_rollback(sid)
-if st.found then
-    print(string.format(
-        "Rolled back: threads=%d, conns=%d, hooks=%d, props=%d, globals=%d, instances=%d",
-        st.threads, st.connections, st.hooks, st.props, st.globals, st.instances
-    ))
-end
-          </pre>
-        </div>
-      </section>
-
-      <!-- PART 2: DUAL-MODE DEBUGGER -->
-      <section class="doc-section" id="debugger-guide">
-        <div class="section-head">
-          <h2 data-i18n-html="s2Head"></h2>
-          <span class="feature-tag tag-blue" style="margin:0" data-i18n="s2Badge"></span>
-        </div>
-        <p class="section-sub" data-i18n-html="s2Sub"></p>
-
-        <div class="hotkey-row">
-          <span class="hotkey"><kbd>F5</kbd> <span data-i18n="hkF5"></span></span>
-          <span class="hotkey"><kbd>F10</kbd> <span data-i18n="hkF10"></span></span>
-          <span class="hotkey"><kbd>F11</kbd> <span data-i18n="hkF11"></span></span>
-          <span class="hotkey"><kbd>Shift+F11</kbd> <span data-i18n="hkSF11"></span></span>
-          <span class="hotkey"><kbd data-i18n="hkGutterKey"></kbd> <span data-i18n="hkGutter"></span></span>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <h3 data-i18n="s2ModeATitle"></h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.9rem" data-i18n-html="s2ModeADesc"></p>
-          </div>
-          <div class="card">
-            <h3 data-i18n="s2ModeBTitle"></h3>
-            <p style="margin:0;color:var(--text-muted);font-size:0.9rem" data-i18n-html="s2ModeBDesc"></p>
-          </div>
-        </div>
-
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeDebugATitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
-hasl_debug.clear_bps("@calc_demo")
-hasl_debug.set_bp("@calc_demo", 4, "iter i={i}, sum={sum}", true) -- Logpoint (non-pausing)
-hasl_debug.set_bp("@calc_demo", 5, "i == 3")                      -- Conditional breakpoint
-
-task.spawn(function()
-    while true do
-        local st = hasl_debug.state()
-        if st.paused then
-            print("Paused at:", st.chunk, "line", st.line, "reason:", st.reason)
-            for _, loc in ipairs(st.locals) do
-                print(string.format("  local [%d] %s = %s", loc.slot, loc.name, tostring(loc.value)))
-            end
-
-            local ok, val = hasl_debug.repl("sum * 10 + i")
-            print("Paused REPL =>", ok, val)
-
-            -- Hot-edit local variable `sum` to 999
-            for _, loc in ipairs(st.locals) do
-                if loc.name == "sum" then
-                    hasl_debug.set_local(loc.slot, "999")
-                end
-            end
-
-            hasl_debug.continue()
-            break
-        end
-        task.wait(0.05)
-    end
-end)
-
-local src = [[
-local sum = 0
-for i = 1, 5 do
-    sum += i
-    local doubled = sum * 2
-    print("step", i, "sum=", sum, "doubled=", doubled)
-end
-]]
-hasl_debug.run(src, "@calc_demo")
-          </pre>
-        </div>
-
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeDebugBTitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
--- 1. Scan all live in-game scripts and their function line ranges
-local scripts = hasl_debug.game_scripts()
-print("Live game scripts:", #scripts)
-for i = 1, math.min(5, #scripts) do
-    local s = scripts[i]
-    print(string.format("[%d] %s (closures=%d, funcs=%d)", i, s.source, s.closures, #s.funcs))
-end
-
--- 2. Attach non-intrusive logpoint to a real ModuleScript (exposes arg1..argN, args, _U)
-local target = game:GetService("ReplicatedStorage"):FindFirstChild("CombatModule")
-if target then
-    local bpId, hooked, summary = hasl_debug.attach_game_script(
-        target, 42, "Combat called! arg1={arg1}, arg2={arg2}", true
-    )
-    print("Attached:", bpId, "closures:", hooked, summary)
-end
-
--- Cleanly detach all in-game script hooks when done:
--- hasl_debug.detach_game_bps()
-          </pre>
-        </div>
-      </section>
-
-      <!-- PART 3: WATCH & DATA BREAKPOINTS -->
-      <section class="doc-section" id="watch-guide">
-        <div class="section-head">
-          <h2 data-i18n-html="s3Head"></h2>
-          <span class="feature-tag tag-purple" style="margin:0" data-i18n="s3Badge"></span>
-        </div>
-        <p class="section-sub" data-i18n-html="s3Sub"></p>
-
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeWatchTitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
-_G.PlayerState = { Coins = 100, Level = 1 }
-local bpId, err = hasl_watch.set_bp("_G.PlayerState", "Coins", false)
-assert(bpId, err)
-
-_G.PlayerState.Coins = 250
-_G.PlayerState.Coins = 999
-
-for _, h in ipairs(hasl_watch.hits()) do
-    print(string.format("[DataBP #%d] %s.%s: %s -> %s\nStack:\n%s",
-        h.bp_id, h.target, tostring(h.key), tostring(h.old), tostring(h.new), h.stack))
-end
-hasl_watch.clear_bps()
-          </pre>
-        </div>
-      </section>
-
-      <!-- PART 4: ALL 10 UNIQUE HASL_* LIBRARIES -->
-      <section class="doc-section" id="unique-libs-section">
-        <div class="section-head">
-          <h2 data-i18n-html="s4Head"></h2>
-          <span class="feature-tag tag-green" style="margin:0" data-i18n="s4Badge"></span>
-        </div>
-        <div id="unique-libs-list"></div>
-
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeUniqueTitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
--- 1. Call-chain profiler & leak monitor
-hasl_profiler.clear()
-hasl_profiler.start(3000)
-task.wait(3.1)
-for i, h in ipairs(hasl_profiler.hotspots()) do
-    if i > 5 then break end
-    print(string.format("#%d [%s] %s | calls=%d | total=%.2fms", i, h.kind, h.target, h.calls, h.total_us / 1000))
-end
-
--- 2. Instance state snapshot, diff & single-key revert
-local Lighting = game:GetService("Lighting")
-local s1 = hasl_snapshot.capture(Lighting, "before")
-Lighting.ClockTime = 0
-local s2 = hasl_snapshot.capture(Lighting, "after")
-for _, diff in ipairs(hasl_snapshot.diff(s1, s2)) do
-    print(diff.key, diff.before, "->", diff.after)
-    if diff.can_revert then hasl_snapshot.revert(s1, diff.key) end
-end
-
--- 3. Multi-CDN routing + native C++ GC closure scanner
-hasl_http.set_cdn_mode("mirror_first")
-local hits = hasl_gc.scan({ mode = "closures", constant = "FireServer", limit = 15 })
-print("Closures referencing FireServer:", #hits)
-          </pre>
-        </div>
-      </section>
-
-      <!-- PART 5: ADVANCED UNIQUE ENV LIBRARIES -->
-      <section class="doc-section" id="advanced-recipes">
-        <div class="section-head">
-          <h2 data-i18n="s5Head"></h2>
-          <span class="feature-tag tag-amber" style="margin:0" data-i18n="s5Badge"></span>
-        </div>
-        <div class="code-block">
-          <div class="code-head">
-            <span data-i18n="codeAdvTitle"></span>
-            <button class="copy-btn" type="button" data-i18n="copyBtn">复制</button>
-          </div>
-          <pre data-luau>
--- 1. getoriginalenv: frozen clean globals + hook-bypassing Instance proxy
-local cleanEnv = getoriginalenv()
-local cleanPlayers = getoriginalenv(game:GetService("Players"))
-print("Clean env:", type(cleanEnv.request), "Player:", cleanPlayers.LocalPlayer.Name)
-
--- 2. hooksignal: pre-fire interceptor (return false to suppress)
-local ev = Instance.new("BindableEvent")
-hooksignal(ev.Event, function(info, msg)
-    if msg == "BLOCK" then return false end
-end)
-
--- 3. raknet: packet inspection & single-packet drop
-if raknet.is_enabled() then
-    local id = raknet.add_send_hook(function(pkt)
-        if pkt.PacketId == 0x1B then
-            print("Packet:", raknet.get_packet_name(pkt.PacketId), pkt.Size)
-        end
-    end)
-    task.delay(5, function() raknet.remove_send_hook(id) end)
-end
-
--- 4. DrawingImmediate: zero-allocation per-frame GPU rendering
-local conn = DrawingImmediate.GetPaint(1):Connect(function()
-    DrawingImmediate.FilledRectangle(Vector2.new(20, 20), Vector2.new(210, 44), Color3.fromRGB(16, 22, 34), 0.85, 8)
-    DrawingImmediate.OutlinedText(Vector2.new(34, 34), DrawingImmediate.Fonts.Plex, 15, Color3.fromRGB(16, 185, 129), 1, "Hasl Immediate HUD", false, Color3.new(0, 0, 0), 1)
-end)
-task.delay(8, function() conn:Disconnect() end)
-
--- 5. Native C++ stealth UI protection
-local secureRoot = createsecurefolder("HaslSecureUI", gethui())
-local gui = Instance.new("ScreenGui")
-protect_gui(gui)
-gui.Parent = secureRoot
-          </pre>
-        </div>
-      </section>
-
-      <!-- PART 6: FULL API REFERENCE -->
-      <section class="doc-section" id="api-reference">
-        <div class="section-head">
-          <h2 data-i18n="s6Head"></h2>
-          <span class="feature-tag tag-blue" style="margin:0" data-i18n="s6Badge"></span>
-        </div>
-
-        <div class="filter-bar">
-          <button class="chip active" type="button" data-filter="all" data-i18n="chipAll"></button>
-          <button class="chip" type="button" data-filter="unique-only" data-i18n="chipUnique"></button>
-          <button class="chip" type="button" data-filter="core" data-i18n="chipCore"></button>
-          <button class="chip" type="button" data-filter="hooks" data-i18n="chipHooks"></button>
-          <button class="chip" type="button" data-filter="debug" data-i18n="chipDebug"></button>
-          <button class="chip" type="button" data-filter="net" data-i18n="chipNet"></button>
-          <button class="chip" type="button" data-filter="fs" data-i18n="chipFs"></button>
-          <button class="chip" type="button" data-filter="draw" data-i18n="chipDraw"></button>
-          <button class="chip" type="button" data-filter="compat" data-i18n="chipCompat"></button>
-        </div>
-
-        <div id="api-catalog-list"></div>
-      </section>
-
-      <footer>
-        <span data-i18n="footerLeft"></span>
-        <span>
-          <a href="API_REFERENCE.md">API_REFERENCE.md</a> ·
-          <a href="HASL_DEBUGGER_SANDBOX_AND_LIBS.md">HASL_DEBUGGER_SANDBOX_AND_LIBS.md</a>
-        </span>
-      </footer>
+    <main class="content-wrap">
+      <article class="article" id="page-root"></article>
     </main>
+
+    <aside class="toc" id="toc-root"></aside>
+  </div>
+
+  <!-- Ctrl+K Command Palette Search Modal -->
+  <div class="modal-backdrop" id="cmd-backdrop" aria-hidden="true">
+    <div class="cmd-modal" role="dialog" aria-modal="true">
+      <div class="cmd-input-row">
+        <span style="color:var(--text-dim);font-size:1rem">⌕</span>
+        <input id="cmd-input" class="cmd-input" type="search" placeholder="Search functions, aliases, hasl_*..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+      <div class="cmd-foot">
+        <span id="cmd-count"></span>
+        <span><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">Enter</span></span>
+      </div>
+    </div>
   </div>
 
   <script src="data.js"></script>
