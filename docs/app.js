@@ -1,4 +1,4 @@
-// Hasl Executor Docs — Synapse X / Mintlify 3-Column Bilingual SPA Engine
+// Hasl Docs — Minimalist Bilingual SPA (Desktop 3-Col + Mobile Drawer & TOC)
 (function () {
   const DATA = window.HASL_DOCS;
   let lang = detectLang();
@@ -7,67 +7,93 @@
   let cmdSelected = 0;
   let cmdMatches = [];
 
+  const SVG = {
+    sun: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    close: '<svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    copy: '<svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>'
+  };
+
+  const SHORT_SUMMARY = {
+    "hasl-sandbox": {
+      zh: "按 scriptId 追踪脚本资源，支持 8 位权限控制、暂停与一键回滚。",
+      en: "Per-script resource tracking, 8-bit permission gates, pause/resume, and rollback."
+    },
+    "hasl-debug": {
+      zh: "支持自写脚本单步调试与游戏内真实脚本挂钩断点。",
+      en: "Step debugger for executor scripts and live breakpoint hooks for in-game scripts."
+    },
+    "hasl-watch": {
+      zh: "表达式监视树与 __newindex 写入断点。",
+      en: "Expression watch tree and __newindex write breakpoints."
+    },
+    "hasl-profiler": {
+      zh: "Remote / Signal / RenderStep 耗时采样与泄漏统计。",
+      en: "Remote, Signal, and RenderStep timing profiler with leak counters."
+    },
+    "hasl-snapshot": {
+      zh: "Instance / 表状态快照、Diff 对比与单项还原。",
+      en: "Instance and table snapshots, diffs, and single-key revert."
+    },
+    "hasl-hooks": {
+      zh: "集中管理并按 LIFO 恢复全部活跃 Hook。",
+      en: "Central hook ledger with single-entry and LIFO script restore."
+    },
+    "hasl-http": {
+      zh: "控制 GitHub 多源 CDN 路由模式与自定义镜像。",
+      en: "Configure GitHub multi-CDN failover mode and custom mirrors."
+    },
+    "hasl-gc": {
+      zh: "原生条件筛选 GC 中的闭包与表。",
+      en: "Native GC heap filter for closures and tables."
+    },
+    "hasl-probe": {
+      zh: "3D 鼠标射线拾取实例路径、类名与坐标。",
+      en: "3D mouse raycast probe for instance path, class, and position."
+    },
+    "hasl-dumper": {
+      zh: "后台异步批量反编译并导出游戏脚本。",
+      en: "Background async decompiler and dumper for all game scripts."
+    }
+  };
+
   const RECIPES = {
     "hasl-sandbox": [
       {
-        title: { zh: "隔离审查未知脚本、审计越权日志并一键原子回滚", en: "Isolate Untrusted Scripts, Audit Blocked Calls & Atomic Rollback" },
-        code: `-- Enable Strict Sandbox with ReadScene (1) + CreateInstances (4) = 5
-hasl_sandbox.set_strict_mode(true)
-hasl_sandbox.set_default_perms(5)
+        title: { zh: "严格沙箱 + 审计 + 回滚", en: "Strict mode, audit & rollback" },
+        code: `hasl_sandbox.set_strict_mode(true)
+hasl_sandbox.set_default_perms(5) -- ReadScene | CreateInstances
 
--- Inspect all tracked scripts & active resource counts
 for _, s in ipairs(hasl_sandbox.list()) do
-    print(string.format(
-        "[#%d] %s | state=%s | perms=0x%02X | threads=%d conns=%d hooks=%d inst=%d blocked=%d",
-        s.id, s.name, s.state, s.perms, s.threads, s.connections, s.hooks, s.instances, s.blocked_count
-    ))
+    print(s.id, s.name, s.state, s.perms, "blocked:", s.blocked_count)
 end
 
--- Audit blocked permission attempts (Remote / HTTP / Hook / Filesystem)
 local sid = 3
 for _, ev in ipairs(hasl_sandbox.blocked_events(sid)) do
-    warn(string.format("[BLOCKED #%d] missing %s (%d): %s", ev.id, ev.perm_name, ev.perm, ev.detail))
+    warn(ev.perm_name, ev.detail)
 end
 
--- Option A: Trusted -> unlock live to PermAll (255)
 -- hasl_sandbox.unlock_live(sid)
-
--- Option B: Stop & atomically roll back all side effects in LIFO order
 local stats = hasl_sandbox.stop_and_rollback(sid)
-if stats.found then
-    print(string.format(
-        "Rolled back: threads=%d conns=%d hooks=%d props=%d globals=%d instances=%d",
-        stats.threads, stats.connections, stats.hooks, stats.props, stats.globals, stats.instances
-    ))
-end`
+print("rollback:", stats.threads, stats.connections, stats.hooks, stats.instances)`
       }
     ],
     "hasl-debug": [
       {
-        title: { zh: "模式 A · 执行器脚本条件断点 + 日志点 + 暂停态 REPL 热改局部变量", en: "Mode A · Conditional Breakpoint + Logpoint + Paused REPL & Local Edit" },
-        code: `hasl_debug.clear_bps("@calc_demo")
-hasl_debug.set_bp("@calc_demo", 4, "iter i={i}, sum={sum}", true) -- Logpoint (non-pausing)
-hasl_debug.set_bp("@calc_demo", 5, "i == 3")                      -- Conditional breakpoint
+        title: { zh: "源码断点 + REPL + 改局部变量", en: "Source breakpoint, REPL & local edit" },
+        code: `hasl_debug.clear_bps("@demo")
+hasl_debug.set_bp("@demo", 4, "i={i} sum={sum}", true) -- logpoint
+hasl_debug.set_bp("@demo", 5, "i == 3")                -- conditional
 
 task.spawn(function()
     while true do
         local st = hasl_debug.state()
         if st.paused then
-            print("Paused at", st.chunk, "line", st.line, "reason:", st.reason)
+            print("line:", st.line, "repl:", hasl_debug.repl("sum * 10"))
             for _, loc in ipairs(st.locals) do
-                print(string.format("  local [%d] %s = %s", loc.slot, loc.name, tostring(loc.value)))
+                if loc.name == "sum" then hasl_debug.set_local(loc.slot, "999") end
             end
-
-            local ok, res = hasl_debug.repl("sum * 10 + i")
-            print("REPL =>", ok, res)
-
-            -- Hot-edit local variable \`sum\` to 999
-            for _, loc in ipairs(st.locals) do
-                if loc.name == "sum" then
-                    hasl_debug.set_local(loc.slot, "999")
-                end
-            end
-
             hasl_debug.continue()
             break
         end
@@ -75,158 +101,111 @@ task.spawn(function()
     end
 end)
 
-local src = [[
+hasl_debug.run([[
 local sum = 0
 for i = 1, 5 do
     sum += i
-    local doubled = sum * 2
-    print("step", i, "sum=", sum, "doubled=", doubled)
+    local x = sum * 2
+    print(i, sum, x)
 end
-]]
-hasl_debug.run(src, "@calc_demo")`
+]], "@demo")`
       },
       {
-        title: { zh: "模式 B · 游戏内真实 LocalScript / ModuleScript 活体日志点挂钩", en: "Mode B · Attach Live Logpoint to Running In-Game ModuleScript" },
-        code: `-- 1. Scan all live in-game scripts & function line ranges
-local scripts = hasl_debug.game_scripts()
-print("Live game scripts:", #scripts)
-for i = 1, math.min(5, #scripts) do
-    local s = scripts[i]
-    print(string.format("[%d] %s (closures=%d, funcs=%d)", i, s.source, s.closures, #s.funcs))
-end
+        title: { zh: "游戏脚本活体日志点", en: "Live in-game script logpoint" },
+        code: `local list = hasl_debug.game_scripts()
+print("scripts:", #list)
 
--- 2. Attach non-intrusive logpoint to a real ModuleScript (exposes arg1..argN, args, _U)
-local target = game:GetService("ReplicatedStorage"):FindFirstChild("CombatModule")
-if target then
-    local bpId, hooked, summary = hasl_debug.attach_game_script(
-        target, 42, "Combat called! arg1={arg1}, arg2={arg2}", true
-    )
-    print("Attached:", bpId, "closures:", hooked, summary)
+local mod = game:GetService("ReplicatedStorage"):FindFirstChild("CombatModule")
+if mod then
+    local bpId, count = hasl_debug.attach_game_script(mod, 42, "args={arg1},{arg2}", true)
+    print("bp:", bpId, "hooked:", count)
 end
-
--- Cleanly detach all in-game script hooks when done:
 -- hasl_debug.detach_game_bps()`
       }
     ],
     "hasl-watch": [
       {
-        title: { zh: "安装 __newindex 数据写入断点并捕获调用栈", en: "Install __newindex Data Write Breakpoint with Stack Capture" },
-        code: `_G.PlayerState = { Coins = 100, Level = 1 }
-local bpId, err = hasl_watch.set_bp("_G.PlayerState", "Coins", false)
-assert(bpId, err)
-
-_G.PlayerState.Coins = 250
-_G.PlayerState.Coins = 999
+        title: { zh: "字段写入断点", en: "Write breakpoint" },
+        code: `_G.State = { Coins = 100 }
+local bpId = assert(hasl_watch.set_bp("_G.State", "Coins", false))
+_G.State.Coins = 250
 
 for _, h in ipairs(hasl_watch.hits()) do
-    print(string.format(
-        "[DataBP #%d] %s.%s: %s -> %s\\nStack:\\n%s",
-        h.bp_id, h.target, tostring(h.key), tostring(h.old), tostring(h.new), h.stack
-    ))
+    print(h.key, h.old, "->", h.new, "\\n" .. h.stack)
 end
 hasl_watch.clear_bps()`
       }
     ],
     "hasl-profiler": [
       {
-        title: { zh: "录制 3 秒调用链热点并检测脚本连接/线程泄漏", en: "Profile 3s Call-Chain Hotspots & Check Connection/Thread Leaks" },
+        title: { zh: "热点采样", en: "Hotspot capture" },
         code: `hasl_profiler.clear()
 hasl_profiler.start(3000)
 task.wait(3.1)
 
 for i, h in ipairs(hasl_profiler.hotspots()) do
     if i > 5 then break end
-    print(string.format("#%d [%s] %s | calls=%d | total=%.2fms | max=%.2fms",
-        i, h.kind, h.target, h.calls, h.total_us / 1000, h.max_us / 1000))
-end
-
-for _, p in ipairs(hasl_profiler.script_perf()) do
-    if p.over_4ms or p.conn_leak or p.thread_leak then
-        warn(string.format("ALERT [%s]: avg=%.2fms conns=%d(leak=%s) threads=%d(leak=%s)",
-            p.name, p.avg_frame_ms, p.live_conns, tostring(p.conn_leak), p.live_threads, tostring(p.thread_leak)))
-    end
+    print(h.kind, h.target, h.calls, string.format("%.2fms", h.total_us / 1000))
 end`
       }
     ],
     "hasl-snapshot": [
       {
-        title: { zh: "拍摄实例快照、对比 Diff 并单项精准回退", en: "Capture Instance Snapshot, Diff & Revert Individual Fields" },
+        title: { zh: "快照、Diff 与还原", en: "Capture, diff & revert" },
         code: `local Lighting = game:GetService("Lighting")
 local s1 = hasl_snapshot.capture(Lighting, "before")
-
 Lighting.ClockTime = 0
-Lighting.Brightness = 5
-
 local s2 = hasl_snapshot.capture(Lighting, "after")
-local diff = hasl_snapshot.diff(s1, s2)
-print("Changed properties:", diff.diff_count)
-for _, item in ipairs(diff) do
-    print(item.key, item.before, "->", item.after)
-    if item.can_revert then
-        hasl_snapshot.revert(s1, item.key)
-    end
+
+for _, d in ipairs(hasl_snapshot.diff(s1, s2)) do
+    print(d.key, d.before, "->", d.after)
+    if d.can_revert then hasl_snapshot.revert(s1, d.key) end
 end`
       }
     ],
     "hasl-hooks": [
       {
-        title: { zh: "查看全局 Hook 账本并按 LIFO 逆序安全卸载", en: "Inspect Active Hook Ledger & Safely Restore in LIFO Order" },
-        code: `print("Active hooks:", hasl_hooks.count(), "epoch:", hasl_hooks.session_epoch())
+        title: { zh: "查看与恢复 Hook", en: "List & restore hooks" },
+        code: `print("count:", hasl_hooks.count())
 for _, h in ipairs(hasl_hooks.list()) do
-    print(string.format("#%d | kind=%s | owner=#%d | target=%s",
-        h.id, tostring(h.kind), h.script_id, tostring(h.target_name)))
+    print(h.id, h.kind, h.script_id, h.target_name)
 end
--- Restore all hooks owned by the current script:
 -- hasl_hooks.restore_script(hasl_sandbox.current_id())`
       }
     ],
     "hasl-http": [
       {
-        title: { zh: "切换 GitHub 多源 CDN 策略或配置私有镜像", en: "Switch GitHub Multi-CDN Routing Mode or Custom Mirror" },
-        code: `hasl_http.set_cdn_mode("mirror_first") -- "auto" | "mirror_first" | "fallback_only" | "direct"
-print("Active CDN mode:", hasl_http.get_cdn_mode())
--- Optional custom mirror prefix:
--- hasl_http.set_custom_mirror("https://mirror.example.com/")
--- hasl_http.reset_cdn_health()`
+        title: { zh: "切换 CDN 模式", en: "CDN mode" },
+        code: `hasl_http.set_cdn_mode("mirror_first") -- auto | mirror_first | fallback_only | direct
+print(hasl_http.get_cdn_mode())`
       }
     ],
     "hasl-gc": [
       {
-        title: { zh: "C++ 原生高速检索 GC 堆中的闭包与表", en: "High-Speed Native C++ GC Closure & Table Scan" },
-        code: `local items, status = hasl_gc.scan({
-    mode = "closures",
-    name = "Damage",
-    constant = "FireServer",
-    limit = 20,
-})
-print("GC scan:", status, "hits:", #items)
-for _, info in ipairs(items) do
-    print(info.name, info.source, "line:", info.line, "nups:", info.nups)
+        title: { zh: "筛选内存闭包", en: "Scan closures" },
+        code: `local hits = hasl_gc.scan({ mode = "closures", constant = "FireServer", limit = 20 })
+for _, f in ipairs(hits) do
+    print(f.name, f.source, f.line)
 end`
       }
     ],
     "hasl-probe": [
       {
-        title: { zh: "开启 3D 鼠标射线探针并读取命中坐标与路径", en: "Enable 3D Raycast Probe & Read Target Path / World Position" },
+        title: { zh: "3D 射线采样", en: "3D probe" },
         code: `hasl_probe.enable(true)
 task.wait(1)
 local st = hasl_probe.status()
-if st.valid then
-    print(string.format("Hit: %s (%s) | dist=%.1f | pos=%s",
-        st.path, st.class_name, st.distance, tostring(st.vec3)))
-end
+if st.valid then print(st.path, st.class_name, st.distance, st.vec3) end
 hasl_probe.enable(false)`
       }
     ],
     "hasl-dumper": [
       {
-        title: { zh: "后台异步反编译并导出全游戏脚本", en: "Asynchronously Decompile & Dump All Game Scripts" },
-        code: `local ok, err = hasl_dumper.start()
-assert(ok, err)
+        title: { zh: "批量导出脚本", en: "Dump scripts" },
+        code: `assert(hasl_dumper.start())
 while true do
     local st = hasl_dumper.status()
-    print(string.format("Dump: %d/%d (ok=%d fail=%d) -> %s",
-        st.done, st.total, st.ok, st.failed, st.output_dir))
+    print(st.done .. "/" .. st.total, st.output_dir)
     if not st.running then break end
     task.wait(0.5)
 end`
@@ -234,85 +213,67 @@ end`
     ],
     "cat-env": [
       {
-        title: { zh: "使用 getoriginalenv 绕过外部 Hook 获取干净环境与实例代理", en: "Bypass External Hooks Using getoriginalenv()" },
-        code: `local cleanEnv = getoriginalenv()
-local cleanPlayers = getoriginalenv(game:GetService("Players"))
-print("Clean Player:", cleanPlayers.LocalPlayer.Name, "Clean request:", type(cleanEnv.request))`
+        title: { zh: "getoriginalenv", en: "getoriginalenv" },
+        code: `local clean = getoriginalenv()
+local players = getoriginalenv(game:GetService("Players"))
+print(players.LocalPlayer.Name, type(clean.request))`
       }
     ],
     "cat-closures": [
       {
-        title: { zh: "hooksignal 前置拦截 + hookproto 原型级全局重定向", en: "hooksignal Pre-Fire Suppression & hookproto Global Redirect" },
+        title: { zh: "hooksignal / hookproto", en: "hooksignal / hookproto" },
         code: `local ev = Instance.new("BindableEvent")
-ev.Event:Connect(function(msg) print("Received:", msg) end)
 hooksignal(ev.Event, function(info, msg)
     if msg == "BLOCK" then return false end
 end)
-ev:Fire("OK")
-ev:Fire("BLOCK") -- suppressed
-restoresignal(ev.Event)
 
-local function makeAdder(base)
-    return function(x) return base + x end
-end
-local a1 = makeAdder(10)
-hookproto(a1, function(x) return x * 100 end)
-local a2 = makeAdder(20)
-print(a1(3), a2(3)) -- 300, 300
-restoreproto(a1)`
+local function make(n) return function(x) return x + n end end
+local a = make(1)
+hookproto(a, function(x) return x * 10 end)
+print(a(2), make(5)(2)) -- 20, 20
+restoreproto(a)`
       }
     ],
     "cat-net": [
       {
-        title: { zh: "RakNet 底层发包拦截与单帧屏蔽", en: "Intercept & Block Outgoing RakNet Packets" },
+        title: { zh: "raknet", en: "raknet" },
         code: `if raknet.is_enabled() then
-    local hookId = raknet.add_send_hook(function(pkt)
+    local id = raknet.add_send_hook(function(pkt)
         if pkt.PacketId == 0x1B then
-            print("Captured:", raknet.get_packet_name(pkt.PacketId), "bytes:", pkt.Size)
-            -- pkt:SetData(newBytes) or pkt:Block()
+            print(raknet.get_packet_name(pkt.PacketId), pkt.Size)
         end
     end)
-    task.delay(5, function() raknet.remove_send_hook(hookId) end)
+    task.delay(5, function() raknet.remove_send_hook(id) end)
 end`
       }
     ],
     "cat-drawing": [
       {
-        title: { zh: "DrawingImmediate 零分配每帧 GPU 立即模式绘图", en: "Zero-Allocation Per-Frame DrawingImmediate HUD" },
+        title: { zh: "DrawingImmediate", en: "DrawingImmediate" },
         code: `local conn = DrawingImmediate.GetPaint(1):Connect(function()
-    DrawingImmediate.FilledRectangle(Vector2.new(20, 20), Vector2.new(210, 44), Color3.fromRGB(16, 16, 22), 0.88, 8)
-    DrawingImmediate.OutlinedText(
-        Vector2.new(34, 34), DrawingImmediate.Fonts.Plex, 15,
-        Color3.fromRGB(249, 115, 22), 1.0, "Hasl Immediate HUD", false, Color3.new(0, 0, 0), 1.0
-    )
+    DrawingImmediate.FilledRectangle(Vector2.new(20, 20), Vector2.new(180, 36), Color3.fromRGB(16, 16, 18), 0.9, 6)
+    DrawingImmediate.Text(Vector2.new(32, 30), DrawingImmediate.Fonts.Plex, 14, Color3.new(1, 1, 1), 1, "Hasl", false)
 end)
-task.delay(8, function() conn:Disconnect() end)`
+task.delay(5, function() conn:Disconnect() end)`
       }
     ],
     "cat-fs": [
       {
-        title: { zh: "DirectoryWatcher 脚本热重载 + 原生文件对话框", en: "DirectoryWatcher Hot-Reload & Native File Picker" },
-        code: `makefolder("hotreload")
-local watcher = DirectoryWatcher.new("hotreload")
-watcher.OnChanged:Connect(function(path)
-    print("[HotReload] Modified:", path)
-end)
+        title: { zh: "DirectoryWatcher / FileDialog", en: "DirectoryWatcher / FileDialog" },
+        code: `local w = DirectoryWatcher.new("scripts")
+w.OnChanged:Connect(function(p) print("changed:", p) end)
 
-local file = openfiledialog({ Title = "Pick a Luau script" })
-if file and file:IsFile() then
-    print("Picked:", file:GetName(), "bytes:", #file:Read())
-end`
+local f = openfiledialog({ Title = "Open" })
+if f and f:IsFile() then print(f:GetName(), #f:Read()) end`
       }
     ],
     "cat-compat": [
       {
-        title: { zh: "原生 C++ 隐身 UI 保护（抗游戏脚本遍历）", en: "Native C++ Stealth GUI Protection" },
-        code: `local secureRoot = createsecurefolder("HaslSecureUI", gethui())
+        title: { zh: "UI 隐身保护", en: "Stealth UI protection" },
+        code: `local root = createsecurefolder("UI", gethui())
 local gui = Instance.new("ScreenGui")
-gui.Name = "Overlay"
 protect_gui(gui)
-gui.Parent = secureRoot
-print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
+gui.Parent = root`
       }
     ]
   };
@@ -344,7 +305,7 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     return left.length > 52 ? left.slice(0, 49) + "..." : left;
   }
 
-  // IDE-grade zero-dependency Luau syntax highlighter
+  // Luau Syntax Highlighter
   const KW = new Set([
     "local", "function", "end", "if", "then", "else", "elseif", "for", "in",
     "do", "while", "repeat", "until", "return", "break", "continue", "and", "or", "not"
@@ -442,8 +403,7 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
   }
 
   function highlightSignature(sig) {
-    const raw = sig.includes("->") ? sig : sig;
-    let s = esc(raw);
+    let s = esc(sig);
     const arrow = s.indexOf("-&gt;");
     let left = s;
     let right = "";
@@ -455,29 +415,19 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       /\b(hasl_[a-z]+|debug|cache|crypt|base64|syn|bit|oth|raknet|DrawingImmediate|Drawing|WebSocket|DirectoryWatcher|MessageBox|Regex|Signal)\./g,
       '<span class="tok-type">$1</span><span class="tok-op">.</span>'
     );
-    left = left.replace(
-      /^([A-Za-z_][A-Za-z0-9_]*)\b/,
-      '<span class="tok-fn">$1</span>'
-    );
-    left = left.replace(
-      /(<span class="tok-op">\.<\/span>)([A-Za-z_][A-Za-z0-9_]*)/g,
-      '$1<span class="tok-fn">$2</span>'
-    );
-    left = left.replace(
-      /:\s*([A-Za-z0-9_|{}?"\s]+?)(?=[,)]|$)/g,
-      '<span class="tok-op">: </span><span class="tok-type">$1</span>'
-    );
-    return '<span class="tok-kw">function</span> ' + left + right;
+    left = left.replace(/^([A-Za-z_][A-Za-z0-9_]*)\b/, '<span class="tok-fn">$1</span>');
+    left = left.replace(/(<span class="tok-op">\.<\/span>)([A-Za-z_][A-Za-z0-9_]*)/g, '$1<span class="tok-fn">$2</span>');
+    left = left.replace(/:\s*([A-Za-z0-9_|{}?"\s]+?)(?=[,)]|$)/g, '<span class="tok-op">: </span><span class="tok-type">$1</span>');
+    return left + right;
   }
 
-  // Build ordered page registry
   function buildPages() {
     const pages = [
       {
         slug: "introduction",
         group: "start",
-        title: { zh: "简介与快速开始", en: "Introduction" },
-        navLabel: { zh: "简介与快速开始", en: "Introduction" },
+        title: { zh: "概览", en: "Overview" },
+        navLabel: { zh: "概览", en: "Overview" },
         mono: false
       }
     ];
@@ -485,10 +435,9 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       pages.push({
         slug: lib.id,
         group: "unique",
-        title: { zh: lib.name + " — " + lib.tag.zh, en: lib.name + " — " + lib.tag.en },
+        title: { zh: lib.name, en: lib.name },
         navLabel: { zh: lib.name, en: lib.name },
         mono: true,
-        exclusive: true,
         lib
       });
     });
@@ -509,17 +458,17 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
 
   const PAGES = buildPages();
 
-  // Build flat command palette search index
   function buildSearchIndex() {
     const idx = [];
     PAGES.forEach((p) => {
+      const sum = SHORT_SUMMARY[p.slug] ? SHORT_SUMMARY[p.slug][lang] : p.title[lang];
       idx.push({
         pageSlug: p.slug,
         anchor: "",
         name: p.navLabel[lang],
-        cat: p.group === "unique" ? (lang === "zh" ? "Hasl 专属库" : "Hasl Exclusive") : p.group === "start" ? (lang === "zh" ? "开始" : "Getting Started") : "API Reference",
-        desc: p.lib ? p.lib.summary[lang] : p.title[lang],
-        hay: (p.slug + " " + p.title.zh + " " + p.title.en + " " + (p.lib ? p.lib.summary.zh + " " + p.lib.summary.en : "")).toLowerCase()
+        cat: p.group === "unique" ? "hasl_*" : p.group === "start" ? "Docs" : "API",
+        desc: sum,
+        hay: (p.slug + " " + p.title.zh + " " + p.title.en + " " + sum).toLowerCase()
       });
       if (p.lib) {
         p.lib.methods.forEach((m) => {
@@ -549,43 +498,52 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     return idx;
   }
 
+  function closeDrawer() {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebar-backdrop").classList.remove("open");
+    document.body.classList.remove("drawer-open");
+  }
+
+  function openDrawer() {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebar-backdrop").classList.add("open");
+    document.body.classList.add("drawer-open");
+  }
+
   function renderSidebar() {
     const sb = document.getElementById("sidebar");
     const groups = [
-      { id: "start", label: lang === "zh" ? "开始使用" : "Getting Started" },
-      { id: "unique", label: lang === "zh" ? "Hasl 独家功能库 (10)" : "Hasl Exclusive (10)" },
-      { id: "api", label: lang === "zh" ? "全量 API 参考 (14)" : "API Reference (14)" }
+      { id: "start", label: lang === "zh" ? "文档" : "Docs" },
+      { id: "unique", label: lang === "zh" ? "Hasl 专属库" : "Hasl Libraries" },
+      { id: "api", label: lang === "zh" ? "API 参考" : "API Reference" }
     ];
-    sb.innerHTML = groups
-      .map((g) => {
-        const items = PAGES.filter((p) => p.group === g.id)
-          .map(
-            (p) => `
-          <a class="sb-link ${p.slug === currentSlug ? "active" : ""}" href="#/${p.slug}" data-slug="${p.slug}">
-            <span class="${p.mono ? "sb-mono" : ""}">${esc(p.navLabel[lang])}</span>
-            ${p.exclusive ? '<span class="sb-dot" title="Hasl Exclusive"></span>' : ""}
-          </a>`
-          )
-          .join("");
-        return `
-        <div class="sb-group">
-          <div class="sb-group-head"><span>${esc(g.label)}</span><span class="sb-chevron">▾</span></div>
-          <div class="sb-items">${items}</div>
-        </div>`;
-      })
-      .join("");
+    sb.innerHTML =
+      `<div class="drawer-head">
+        <span class="brand"><span class="brand-dot">H</span><span>Hasl Docs</span></span>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="Close">${SVG.close}</button>
+      </div>` +
+      groups
+        .map((g) => {
+          const items = PAGES.filter((p) => p.group === g.id)
+            .map(
+              (p) =>
+                `<a class="sb-link ${p.mono ? "mono" : ""} ${p.slug === currentSlug ? "active" : ""}" href="#/${p.slug}">${esc(p.navLabel[lang])}</a>`
+            )
+            .join("");
+          return `<div class="sb-group"><div class="sb-label">${esc(g.label)}</div>${items}</div>`;
+        })
+        .join("");
 
-    sb.querySelectorAll(".sb-group-head").forEach((h) => {
-      h.addEventListener("click", () => h.parentElement.classList.toggle("collapsed"));
-    });
+    const closeBtn = document.getElementById("drawer-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
   }
 
   function renderCodeBox(title, code) {
     return `
       <div class="code-box">
         <div class="code-bar">
-          <span class="code-lang">${esc(title)}</span>
-          <button class="copy-btn" type="button" data-copy-raw="${esc(code)}">${lang === "zh" ? "复制" : "Copy"}</button>
+          <span class="code-title">${esc(title)}</span>
+          <button class="copy-btn" type="button" data-copy-raw="${esc(code)}">${SVG.copy}<span>${lang === "zh" ? "复制" : "Copy"}</span></button>
         </div>
         <pre class="luau-pre">${highlightLuau(code)}</pre>
       </div>`;
@@ -593,11 +551,11 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
 
   function renderPermCalc() {
     const presets = [
-      { m: 5, l: "PermSafeDefault (5)" },
-      { m: 7, l: lang === "zh" ? "本地场景 (7)" : "Local Scene (7)" },
-      { m: 39, l: lang === "zh" ? "场景+文件 (39)" : "Scene + FS (39)" },
-      { m: 255, l: "PermAll (255)" },
-      { m: 0, l: lang === "zh" ? "全部拒绝 (0)" : "Deny All (0)" }
+      { m: 5, l: "Safe (5)" },
+      { m: 7, l: "Scene (7)" },
+      { m: 39, l: "FS (39)" },
+      { m: 255, l: "All (255)" },
+      { m: 0, l: "None (0)" }
     ];
     const items = DATA.permissions
       .map(
@@ -605,7 +563,7 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       <label class="perm-chk">
         <input type="checkbox" value="${p.bit}" ${(permMask & p.bit) !== 0 ? "checked" : ""}>
         <div>
-          <strong>${p.name} (${p.bit} / ${p.hex})</strong>
+          <strong>${p.name} (${p.bit})</strong>
           <span>${esc(p[lang])}</span>
         </div>
       </label>`
@@ -613,22 +571,19 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       .join("");
     const names = DATA.permissions.filter((p) => (permMask & p.bit) !== 0).map((p) => p.name);
     const hex = "0x" + permMask.toString(16).toUpperCase().padStart(2, "0");
-    const snippet = `hasl_sandbox.set_strict_mode(true); hasl_sandbox.set_default_perms(${permMask}) -- ${names.length ? names.join(" | ") : "None"}`;
+    const snippet = `hasl_sandbox.set_default_perms(${permMask}) -- ${names.length ? names.join(" | ") : "None"}`;
     return `
       <div class="perm-box" id="perm-calc-widget">
         <div class="perm-top">
-          <div>
-            <strong>${lang === "zh" ? "交互式 8 位权限掩码计算器" : "Interactive 8-Bit Permission Mask Calculator"}</strong>
-            <span id="perm-badge" style="margin-left:8px;font-family:var(--font-mono);color:var(--accent-hi);font-weight:700">${permMask} (${hex})</span>
-          </div>
+          <span><strong>${lang === "zh" ? "权限掩码" : "Permission Mask"}</strong> <code id="perm-badge">${permMask} (${hex})</code></span>
           <div class="perm-presets">
-            ${presets.map((pr) => `<button class="preset-btn" type="button" data-preset="${pr.m}">${esc(pr.l)}</button>`).join("")}
+            ${presets.map((pr) => `<button class="preset-btn" type="button" data-preset="${pr.m}">${pr.l}</button>`).join("")}
           </div>
         </div>
         <div class="perm-grid">${items}</div>
         <div class="perm-out">
           <span id="perm-code">${highlightLuau(snippet)}</span>
-          <button class="copy-btn" type="button" id="perm-copy" data-copy-raw="${esc(snippet)}">${lang === "zh" ? "复制" : "Copy"}</button>
+          <button class="copy-btn" type="button" id="perm-copy" data-copy-raw="${esc(snippet)}">${SVG.copy}<span>${lang === "zh" ? "复制" : "Copy"}</span></button>
         </div>
       </div>`;
   }
@@ -636,76 +591,56 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
   function renderIntroPage() {
     const zh = lang === "zh";
     return `
-      <div class="breadcrumb"><span>Hasl Docs</span><span class="sep">/</span><span>${zh ? "开始使用" : "Getting Started"}</span></div>
-      <h1 class="page-title">${zh ? "Hasl Executor 开发者文档" : "Hasl Executor Documentation"}</h1>
-      <p class="page-lead">${
-        zh
-          ? "面向 Luau 脚本开发者与逆向工程师的完整参考手册：覆盖 450+ 公开方法与别名、经典 <code>syn.*</code> / <code>bit.*</code> 兼容层、独创双模断点调试器、8 位细粒度权限沙箱与原子回滚系统，以及 10 个专属 <code>hasl_*</code> 工具库。"
-          : "Complete developer reference for Hasl Executor: 450+ public Luau APIs & aliases, always-on <code>syn.*</code> / <code>bit.*</code> compatibility layers, Dual-Mode Source & In-Game Breakpoint Debugger, 8-Bit Permission Sandbox & Atomic Rollback, and 10 exclusive <code>hasl_*</code> libraries."
-      }</p>
+      <div class="eyebrow">Hasl Docs</div>
+      <h1 class="page-title">${zh ? "Hasl 参考文档" : "Hasl Documentation"}</h1>
+      <p class="page-lead">${zh ? "Luau 执行器 API、双模调试器、沙箱回滚与专属库参考。" : "Luau executor API, dual-mode debugger, sandbox rollback, and exclusive libraries."}</p>
 
-      <div class="meta-strip">
-        <span class="meta-pill"><b>450+</b> ${zh ? "公开 API 与别名" : "Public APIs & Aliases"}</span>
-        <span class="meta-pill"><b>10</b> ${zh ? "专属 hasl_* 库" : "Exclusive hasl_* Libs"}</span>
-        <span class="meta-pill"><b>212/212</b> debUNC 100%</span>
-        <span class="meta-pill"><b>Ctrl+K</b> ${zh ? "秒级全站检索" : "Instant Command Search"}</span>
-      </div>
-
-      <h2 class="doc-h2" id="unique-pillars">${zh ? "核心独家特性" : "Exclusive Hasl Features"}</h2>
+      <h2 class="doc-h2" id="hasl-libs">${zh ? "Hasl 专属库" : "Hasl Libraries"}</h2>
       <div class="card-grid">
         <a class="link-card" href="#/hasl-sandbox">
-          <div class="link-card-eyebrow">hasl_sandbox · 16 APIs</div>
-          <h4>${zh ? "运行时沙箱与原子回滚" : "Runtime Sandbox & Rollback"}</h4>
-          <p>${zh ? "轻量零污染追踪 + 严格沙箱 Shadow Globals，8 位权限门禁实时审计，一键按 LIFO 原子清理全部副作用。" : "Zero-pollution tracking + Strict Shadow Globals, 8-bit live permission gates, and one-click LIFO atomic rollback."}</p>
+          <div class="link-card-title"><span>hasl_sandbox</span><span class="link-card-sub">16</span></div>
+          <p>${zh ? "8 位权限门禁、暂停与一键回滚。" : "8-bit permission gates, pause, and rollback."}</p>
         </a>
         <a class="link-card" href="#/hasl-debug">
-          <div class="link-card-eyebrow">hasl_debug · 21 APIs</div>
-          <h4>${zh ? "双模源码 / 游戏脚本断点调试器" : "Dual-Mode Breakpoint Debugger"}</h4>
-          <p>${zh ? "自写脚本单步调试（F5/F10/F11）、条件/日志断点、热改局部变量与 REPL，并支持直挂游戏内真实脚本活体断点。" : "Source-level stepping (F5/F10/F11), conditional/logpoints, live local/upvalue edits & REPL, plus live in-game script hooks."}</p>
+          <div class="link-card-title"><span>hasl_debug</span><span class="link-card-sub">21</span></div>
+          <p>${zh ? "源码单步调试与游戏脚本活体断点。" : "Source stepping and live in-game breakpoints."}</p>
         </a>
         <a class="link-card" href="#/hasl-watch">
-          <div class="link-card-eyebrow">hasl_watch · 7 APIs</div>
-          <h4>${zh ? "监视树与 __newindex 数据断点" : "Watch Tree & Data Breakpoints"}</h4>
-          <p>${zh ? "对表字段或 Instance 属性挂载写入断点，自动记录旧值、新值与完整调用栈。" : "Attach __newindex write breakpoints to tables or Instances with old/new values and call stacks."}</p>
+          <div class="link-card-title"><span>hasl_watch</span><span class="link-card-sub">7</span></div>
+          <p>${zh ? "表达式监视树与 __newindex 写入断点。" : "Watch expressions and __newindex write breakpoints."}</p>
         </a>
         <a class="link-card" href="#/hasl-profiler">
-          <div class="link-card-eyebrow">hasl_profiler · hasl_snapshot · hasl_gc</div>
-          <h4>${zh ? "性能剖析、状态快照与原生 GC 检索" : "Profiler, Snapshots & Native GC Scan"}</h4>
-          <p>${zh ? "微秒级 Remote/Signal 热点剖析、实例快照 Diff 单项还原、C++ 原生单遍 GC 检索与 3D 射线探针。" : "Microsecond Remote/Signal profiling, Instance snapshot diff & revert, native C++ GC scanning, and 3D raycast probe."}</p>
+          <div class="link-card-title"><span>hasl_profiler</span><span class="link-card-sub">7</span></div>
+          <p>${zh ? "调用链耗时热点与连接/线程泄漏检测。" : "Call-chain hotspots and leak detection."}</p>
+        </a>
+        <a class="link-card" href="#/hasl-snapshot">
+          <div class="link-card-title"><span>hasl_snapshot</span><span class="link-card-sub">5</span></div>
+          <p>${zh ? "对象状态快照、Diff 与单项还原。" : "State snapshots, diffs, and single-key revert."}</p>
+        </a>
+        <a class="link-card" href="#/hasl-hooks">
+          <div class="link-card-title"><span>hasl_hooks</span><span class="link-card-sub">7</span></div>
+          <p>${zh ? "统一 Hook 账本与 LIFO 恢复。" : "Unified hook ledger and LIFO restore."}</p>
         </a>
       </div>
 
-      <h2 class="doc-h2" id="quick-api">${zh ? "高频 API 分类入口" : "Popular API Categories"}</h2>
+      <h2 class="doc-h2" id="api-groups">${zh ? "核心 API" : "Core APIs"}</h2>
       <div class="card-grid">
         <a class="link-card" href="#/cat-closures">
-          <div class="link-card-eyebrow">Closures &amp; Hooks</div>
-          <h4>${zh ? "闭包、Hook、Proto 与 OTH" : "Closures, Hooks, Proto & OTH"}</h4>
-          <p>${zh ? "hookfunction、hookmetamethod、hookproto、hooksignal、oth.hook 与 filtergc。" : "hookfunction, hookmetamethod, hookproto, hooksignal, oth.hook, and filtergc."}</p>
+          <div class="link-card-title"><span>${zh ? "闭包与 Hook" : "Closures & Hooks"}</span><span class="link-card-sub">OTH / Proto</span></div>
+          <p>hookfunction, hookmetamethod, hookproto, hooksignal, oth</p>
         </a>
         <a class="link-card" href="#/cat-net">
-          <div class="link-card-eyebrow">Networking</div>
-          <h4>${zh ? "HTTP、WebSocket 与 RakNet" : "HTTP, WebSocket & RakNet"}</h4>
-          <p>${zh ? "内置 GitHub 多源 CDN 容灾的 request、WebSocket 与底层 RakNet 收发包拦截。" : "Multi-CDN failover request, WebSocket client, and low-level RakNet packet hooks."}</p>
+          <div class="link-card-title"><span>${zh ? "网络与 RakNet" : "Network & RakNet"}</span><span class="link-card-sub">HTTP / WS</span></div>
+          <p>request, WebSocket, raknet.*</p>
         </a>
         <a class="link-card" href="#/cat-drawing">
-          <div class="link-card-eyebrow">Graphics</div>
-          <h4>${zh ? "Drawing 与 DrawingImmediate" : "Drawing & DrawingImmediate"}</h4>
-          <p>${zh ? "原生 D3D11/ImGui 保留模式绘图对象与零分配每帧 GPU 立即模式渲染原语。" : "Native D3D11/ImGui retained primitives and zero-allocation per-frame immediate drawing."}</p>
+          <div class="link-card-title"><span>Drawing</span><span class="link-card-sub">D3D11</span></div>
+          <p>Drawing.new, DrawingImmediate.*</p>
         </a>
         <a class="link-card" href="#/cat-compat">
-          <div class="link-card-eyebrow">Compatibility &amp; Stealth</div>
-          <h4>${zh ? "syn.* / bit.* 与原生 UI 隐身保护" : "syn.* / bit.* & Stealth UI Protection"}</h4>
-          <p>${zh ? "常驻 Synapse 兼容层、完整 17 函数位运算库及 C++ 底层 protect_gui / createsecurefolder。" : "Always-on Synapse compatibility, 17-function bit library, and native C++ protect_gui / createsecurefolder."}</p>
+          <div class="link-card-title"><span>${zh ? "兼容层与 UI 保护" : "Compat & UI Protect"}</span><span class="link-card-sub">syn / bit</span></div>
+          <p>syn.*, bit.*, protect_gui, createsecurefolder</p>
         </a>
-      </div>
-
-      <div class="callout accent">
-        <span class="callout-ico">⚡</span>
-        <p>${
-          zh
-            ? "提示：按下 <code>Ctrl + K</code>（或 <code>/</code>）可随时唤起命令面板，支持同时用中文描述、英文方法名或兼容别名瞬时定位任意函数。"
-            : "Tip: Press <code>Ctrl + K</code> (or <code>/</code>) anywhere to open the Command Palette and jump straight to any function by name, alias, or description."
-        }</p>
       </div>`;
   }
 
@@ -714,8 +649,8 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     const title = primaryName(sig);
     const aliasHtml =
       aliases && aliases.length
-        ? `<div class="alias-row"><span>${lang === "zh" ? "别名:" : "Aliases:"}</span>${aliases
-            .map((a) => `<span class="alias-chip">${esc(a)}</span>`)
+        ? `<div class="alias-row"><span>${lang === "zh" ? "别名" : "Aliases"}</span>${aliases
+            .map((a) => `<span class="alias-item">${esc(a)}</span>`)
             .join("")}</div>`
         : "";
     return `
@@ -723,13 +658,13 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
         <div class="fn-head">
           <div class="fn-title-wrap">
             <h3 class="fn-title">${esc(title)}</h3>
-            <a class="fn-anchor" href="#/${currentSlug}#${esc(id)}" title="Copy link">#</a>
-            ${isExclusive ? `<span class="badge-excl">${lang === "zh" ? "Hasl 独家" : "Hasl Exclusive"}</span>` : ""}
+            <a class="fn-hash" href="#/${currentSlug}#${esc(id)}">#</a>
+            ${isExclusive ? `<span class="tag-hasl">Hasl</span>` : ""}
           </div>
         </div>
-        <div class="sig-strip">
+        <div class="sig-bar">
           <span class="sig-code">${highlightSignature(sig)}</span>
-          <button class="copy-btn" type="button" data-copy-raw="${esc(sig)}">${lang === "zh" ? "复制" : "Copy"}</button>
+          <button class="copy-btn" type="button" data-copy-raw="${esc(sig)}">${SVG.copy}</button>
         </div>
         <p class="fn-desc">${esc(desc)}</p>
         ${aliasHtml}
@@ -743,31 +678,31 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     const root = document.getElementById("page-root");
     const zh = lang === "zh";
 
+    // Close mobile TOC dropdown on page switch
+    document.getElementById("mobile-toc-drop").classList.remove("open");
+
     let html = "";
     if (page.slug === "introduction") {
       html = renderIntroPage();
     } else if (page.lib) {
       const lib = page.lib;
+      const summary = SHORT_SUMMARY[lib.id] ? SHORT_SUMMARY[lib.id][lang] : lib.summary[lang];
       let extra = "";
       if (lib.id === "hasl-sandbox") {
         extra = `
-          <div class="callout emerald">
-            <span class="callout-ico">🛡️</span>
-            <p>${
-              zh
-                ? "<strong>双模式设计</strong>：默认开启轻量追踪模式（零闭包身份污染，100% 过 debUNC/sUNC），仍支持随时暂停与 <code>stop_and_rollback</code>；开启严格沙箱模式后启用 Shadow Globals 隔离与 8 位权限强制门禁。"
-                : "<strong>Dual Mode</strong>: Lightweight tracking is always on with zero closure pollution (passes strict debUNC/sUNC) while supporting pause and atomic rollback. Strict Sandbox isolates <code>_G</code>/<code>getgenv()</code> and enforces the 8-bit permission gate."
-            }</p>
-          </div>
+          <div class="note">${
+            zh
+              ? "<strong>模式</strong>：默认轻量追踪（不污染闭包身份）；<code>set_strict_mode(true)</code> 启用 Shadow Globals 与 8 位权限拦截。"
+              : "<strong>Modes</strong>: Lightweight tracking is on by default (zero closure pollution). <code>set_strict_mode(true)</code> isolates globals and enforces 8-bit permissions."
+          }</div>
           ${renderPermCalc()}`;
       } else if (lib.id === "hasl-debug") {
         extra = `
-          <div class="hotkey-strip">
-            <span class="hk"><kbd>F5</kbd> ${zh ? "Continue 继续" : "Continue"}</span>
-            <span class="hk"><kbd>F10</kbd> ${zh ? "Step Over 跳过" : "Step Over"}</span>
-            <span class="hk"><kbd>F11</kbd> ${zh ? "Step Into 步入" : "Step Into"}</span>
-            <span class="hk"><kbd>Shift+F11</kbd> ${zh ? "Step Out 跳出" : "Step Out"}</span>
-            <span class="hk"><kbd>${zh ? "点击行号槽" : "Click Gutter"}</kbd> ${zh ? "切换断点" : "Toggle Breakpoint"}</span>
+          <div class="hk-row">
+            <span class="hk"><kbd>F5</kbd> Continue</span>
+            <span class="hk"><kbd>F10</kbd> Step Over</span>
+            <span class="hk"><kbd>F11</kbd> Step Into</span>
+            <span class="hk"><kbd>Shift+F11</kbd> Step Out</span>
           </div>`;
       }
 
@@ -776,13 +711,13 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
         .join("");
 
       html = `
-        <div class="breadcrumb"><span>Hasl Docs</span><span class="sep">/</span><span>${zh ? "Hasl 独家库" : "Hasl Exclusive"}</span><span class="sep">/</span><span>${esc(lib.name)}</span></div>
+        <div class="eyebrow">${zh ? "Hasl 专属库" : "Hasl Libraries"}</div>
         <h1 class="page-title">${esc(lib.name)}</h1>
-        <p class="page-lead">${esc(lib.summary[lang])}</p>
+        <p class="page-lead">${esc(summary)}</p>
         ${extra}
-        ${recipes ? `<h2 class="doc-h2" id="examples">${zh ? "实战示例" : "Examples"}</h2>${recipes}` : ""}
-        <h2 class="doc-h2" id="methods">${zh ? "方法参考" : "Functions"}</h2>
-        ${lib.methods.map((m) => renderFnBlock(m.sig, m[lang], [], true)).join("")}`;
+        ${recipes ? `<h2 class="doc-h2" id="examples">${zh ? "示例" : "Example"}</h2>${recipes}` : ""}
+        <h2 class="doc-h2" id="methods">${zh ? "方法" : "Methods"}</h2>
+        ${lib.methods.map((m) => renderFnBlock(m.sig, m[lang], [], false)).join("")}`;
     } else if (page.cat) {
       const cat = page.cat;
       const recipes = (RECIPES[cat.id] || [])
@@ -790,22 +725,21 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
         .join("");
 
       html = `
-        <div class="breadcrumb"><span>Hasl Docs</span><span class="sep">/</span><span>API Reference</span><span class="sep">/</span><span>${esc(page.title[lang])}</span></div>
+        <div class="eyebrow">${zh ? "API 参考" : "API Reference"}</div>
         <h1 class="page-title">${esc(page.title[lang])}</h1>
-        <p class="page-lead">${zh ? `共收录 ${cat.items.length} 组公开方法、重载与兼容别名。` : `${cat.items.length} documented API groups, overloads, and compatibility aliases.`}</p>
-        ${recipes ? `<h2 class="doc-h2" id="examples">${zh ? "使用示例" : "Examples"}</h2>${recipes}` : ""}
-        <h2 class="doc-h2" id="methods">${zh ? "函数列表" : "Functions"}</h2>
+        <p class="page-lead">${zh ? `${cat.items.length} 组接口` : `${cat.items.length} entries`}</p>
+        ${recipes ? `<h2 class="doc-h2" id="examples">${zh ? "示例" : "Example"}</h2>${recipes}` : ""}
+        <h2 class="doc-h2" id="methods">${zh ? "接口" : "Functions"}</h2>
         ${cat.items.map((it) => renderFnBlock(it.sig, it[lang], it.aliases, !!it.unique)).join("")}`;
     }
 
-    // Prev / Next Pagination
     const prev = idx > 0 ? PAGES[idx - 1] : null;
     const next = idx >= 0 && idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
     html += `
       <nav class="pager">
         ${
           prev
-            ? `<a class="pager-card prev" href="#/${prev.slug}">
+            ? `<a class="pager-card" href="#/${prev.slug}">
                 <span class="pager-dir">← ${zh ? "上一页" : "Previous"}</span>
                 <span class="pager-title">${esc(prev.navLabel[lang])}</span>
                </a>`
@@ -842,40 +776,54 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
   let tocObs = null;
   function renderToc() {
     const toc = document.getElementById("toc-root");
-    if (!toc) return;
+    const mobDrop = document.getElementById("mobile-toc-drop");
+    const mobLabel = document.getElementById("mobile-toc-label");
     if (tocObs) tocObs.disconnect();
 
     const heads = Array.from(document.querySelectorAll("#page-root .doc-h2, #page-root .fn-block"));
+    if (mobLabel) mobLabel.textContent = lang === "zh" ? "本页目录" : "On this page";
+
     if (!heads.length) {
-      toc.innerHTML = "";
+      if (toc) toc.innerHTML = "";
+      if (mobDrop) mobDrop.innerHTML = "";
       return;
     }
 
-    const linksHtml = heads
-      .map((el) => {
-        const id = el.id;
-        const text = el.classList.contains("fn-block")
-          ? el.querySelector(".fn-title").textContent
-          : el.textContent;
-        return `<a class="toc-link" href="#/${currentSlug}#${esc(id)}" data-target="${esc(id)}">${esc(text)}</a>`;
-      })
-      .join("");
+    const links = heads.map((el) => ({
+      id: el.id,
+      text: el.classList.contains("fn-block") ? el.querySelector(".fn-title").textContent : el.textContent
+    }));
 
-    toc.innerHTML = `<div class="toc-title">${lang === "zh" ? "本页目录" : "On this page"}</div><div class="toc-list">${linksHtml}</div>`;
+    if (toc) {
+      toc.innerHTML =
+        `<div class="toc-title">${lang === "zh" ? "本页目录" : "On this page"}</div>` +
+        `<div class="toc-list">${links
+          .map((l) => `<a class="toc-link" href="#/${currentSlug}#${esc(l.id)}" data-target="${esc(l.id)}">${esc(l.text)}</a>`)
+          .join("")}</div>`;
 
-    const tocLinks = Array.from(toc.querySelectorAll(".toc-link"));
-    tocObs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const id = e.target.id;
-            tocLinks.forEach((a) => a.classList.toggle("active", a.dataset.target === id));
-          }
-        });
-      },
-      { rootMargin: "-15% 0px -75% 0px" }
-    );
-    heads.forEach((h) => tocObs.observe(h));
+      const tocLinks = Array.from(toc.querySelectorAll(".toc-link"));
+      tocObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const id = e.target.id;
+              tocLinks.forEach((a) => a.classList.toggle("active", a.dataset.target === id));
+            }
+          });
+        },
+        { rootMargin: "-15% 0px -75% 0px" }
+      );
+      heads.forEach((h) => tocObs.observe(h));
+    }
+
+    if (mobDrop) {
+      mobDrop.innerHTML = links
+        .map((l) => `<a href="#/${currentSlug}#${esc(l.id)}">${esc(l.text)}</a>`)
+        .join("");
+      mobDrop.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => mobDrop.classList.remove("open"));
+      });
+    }
   }
 
   function bindPageWidgets() {
@@ -883,13 +831,14 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       btn.addEventListener("click", () => {
         const raw = btn.dataset.copyRaw || "";
         navigator.clipboard.writeText(raw).then(() => {
-          const orig = btn.textContent;
-          btn.textContent = lang === "zh" ? "已复制" : "Copied";
+          const orig = btn.innerHTML;
+          const hasSpan = !!btn.querySelector("span");
+          btn.innerHTML = hasSpan ? `${SVG.check}<span>${lang === "zh" ? "已复制" : "Copied"}</span>` : SVG.check;
           btn.classList.add("copied");
           setTimeout(() => {
-            btn.textContent = orig;
+            btn.innerHTML = orig;
             btn.classList.remove("copied");
-          }, 1300);
+          }, 1200);
         });
       });
     });
@@ -904,7 +853,7 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
         permMask = mask;
         const names = DATA.permissions.filter((p) => (mask & p.bit) !== 0).map((p) => p.name);
         const hex = "0x" + mask.toString(16).toUpperCase().padStart(2, "0");
-        const snippet = `hasl_sandbox.set_strict_mode(true); hasl_sandbox.set_default_perms(${mask}) -- ${names.length ? names.join(" | ") : "None"}`;
+        const snippet = `hasl_sandbox.set_default_perms(${mask}) -- ${names.length ? names.join(" | ") : "None"}`;
         document.getElementById("perm-badge").textContent = `${mask} (${hex})`;
         document.getElementById("perm-code").innerHTML = highlightLuau(snippet);
         document.getElementById("perm-copy").dataset.copyRaw = snippet;
@@ -922,7 +871,6 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     }
   }
 
-  // Router: #/slug or #/slug#anchor
   function handleRoute() {
     const raw = (window.location.hash || "#/introduction").replace(/^#\/?/, "");
     const parts = raw.split("#");
@@ -939,7 +887,6 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     renderPage(slug, anchor);
   }
 
-  // Command Palette (Ctrl+K)
   function initCommandPalette() {
     const backdrop = document.getElementById("cmd-backdrop");
     const input = document.getElementById("cmd-input");
@@ -949,12 +896,12 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     function renderResults() {
       const q = (input.value || "").trim().toLowerCase();
       const idx = buildSearchIndex();
-      cmdMatches = q ? idx.filter((it) => it.hay.includes(q)).slice(0, 30) : idx.slice(0, 14);
+      cmdMatches = q ? idx.filter((it) => it.hay.includes(q)).slice(0, 30) : idx.slice(0, 12);
       cmdSelected = Math.min(cmdSelected, Math.max(0, cmdMatches.length - 1));
-      countEl.textContent = lang === "zh" ? `匹配 ${cmdMatches.length} 项` : `${cmdMatches.length} results`;
+      countEl.textContent = lang === "zh" ? `${cmdMatches.length} 项` : `${cmdMatches.length} results`;
 
       if (!cmdMatches.length) {
-        resultsEl.innerHTML = `<div class="cmd-empty">${lang === "zh" ? "未找到匹配的 API 或文档" : "No matching APIs found"}</div>`;
+        resultsEl.innerHTML = `<div class="cmd-empty">${lang === "zh" ? "无匹配结果" : "No results"}</div>`;
         return;
       }
 
@@ -972,7 +919,7 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
         .join("");
 
       resultsEl.querySelectorAll(".cmd-item").forEach((el) => {
-        el.addEventListener("click", () => closeModal());
+        el.addEventListener("click", closeModal);
         el.addEventListener("mouseenter", () => {
           cmdSelected = Number(el.dataset.idx);
           resultsEl.querySelectorAll(".cmd-item").forEach((n, k) => n.classList.toggle("selected", k === cmdSelected));
@@ -981,9 +928,10 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
     }
 
     function openModal() {
+      closeDrawer();
       backdrop.classList.add("open");
       backdrop.setAttribute("aria-hidden", "false");
-      input.placeholder = lang === "zh" ? "搜索任意函数、别名、hasl_* 或中英文说明..." : "Search functions, aliases, hasl_*, or guides...";
+      input.placeholder = lang === "zh" ? "搜索函数、别名或说明..." : "Search functions, aliases...";
       input.value = "";
       cmdSelected = 0;
       renderResults();
@@ -1029,11 +977,11 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
 
   function syncTopbar() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = lang === "zh" ? "Hasl 文档 — Luau API · 调试器 · 沙箱参考手册" : "Hasl Documentation — Luau API, Debugger & Sandbox";
-    document.getElementById("search-trigger-label").textContent = lang === "zh" ? "搜索 API、别名或指南..." : "Search documentation...";
-    document.querySelectorAll(".lang-seg button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    document.title = lang === "zh" ? "Hasl Docs" : "Hasl Docs";
+    document.getElementById("search-trigger-label").textContent = lang === "zh" ? "搜索..." : "Search...";
+    document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "中";
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    document.getElementById("theme-btn").textContent = isLight ? "🌙" : "☀️";
+    document.getElementById("theme-btn").innerHTML = isLight ? SVG.moon : SVG.sun;
   }
 
   function initChrome() {
@@ -1054,20 +1002,22 @@ print("Protected:", is_protected_gui(gui), issecuredinstance(gui))`
       syncTopbar();
     });
 
-    document.querySelectorAll(".lang-seg button").forEach((b) => {
-      b.addEventListener("click", () => {
-        lang = b.dataset.lang;
-        localStorage.setItem("hasl-docs-lang", lang);
-        syncTopbar();
-        renderPage(currentSlug, "");
-      });
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      localStorage.setItem("hasl-docs-lang", lang);
+      syncTopbar();
+      renderPage(currentSlug, "");
     });
 
-    const sb = document.getElementById("sidebar");
-    document.getElementById("menu-btn").addEventListener("click", () => sb.classList.toggle("open"));
-    sb.addEventListener("click", (e) => {
-      if (e.target.closest(".sb-link")) sb.classList.remove("open");
+    document.getElementById("menu-btn").addEventListener("click", openDrawer);
+    document.getElementById("sidebar-backdrop").addEventListener("click", closeDrawer);
+    document.getElementById("sidebar").addEventListener("click", (e) => {
+      if (e.target.closest(".sb-link")) closeDrawer();
     });
+
+    const mobToggle = document.getElementById("mobile-toc-toggle");
+    const mobDrop = document.getElementById("mobile-toc-drop");
+    mobToggle.addEventListener("click", () => mobDrop.classList.toggle("open"));
 
     window.addEventListener("hashchange", handleRoute);
   }

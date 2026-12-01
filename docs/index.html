@@ -2,39 +2,54 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hasl Documentation — Luau API, Debugger &amp; Sandbox Reference</title>
-  <meta name="description" content="Official bilingual (ZH/EN) Luau API documentation for Hasl Executor: Dual-Mode Debugger, 8-Bit Permission Sandbox, 10 exclusive hasl_* libraries, and full executor reference.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hasl Docs — Luau API, Debugger &amp; Sandbox</title>
+  <meta name="description" content="Minimalist bilingual (ZH/EN) Luau API documentation for Hasl Executor.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-left">
-      <button class="nav-btn menu-btn" id="menu-btn" type="button" aria-label="Menu">☰</button>
-      <a class="brand" href="#/introduction">
-        <span class="brand-mark">H</span>
-        <span>Hasl Docs</span>
-        <span class="version-pill">v1.0</span>
-      </a>
-    </div>
-
-    <button class="search-trigger" id="search-trigger" type="button">
-      <span class="search-trigger-left">
-        <span>⌕</span>
-        <span id="search-trigger-label">搜索 API、别名或指南...</span>
-      </span>
-      <span class="kbd">Ctrl K</span>
-    </button>
-
-    <div class="topbar-right">
-      <a class="nav-btn md-link" href="API_REFERENCE.md" target="_blank" rel="noopener">Markdown</a>
-      <div class="lang-seg" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" class="active">中文</button>
-        <button type="button" data-lang="en">EN</button>
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menu">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="brand" href="#/introduction">
+          <span class="brand-dot">H</span>
+          <span>Hasl</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">Docs</span>
+        </a>
       </div>
-      <button class="nav-btn" id="theme-btn" type="button" aria-label="Toggle Theme">☀️</button>
+
+      <div class="topbar-right">
+        <button class="search-btn" id="search-trigger" type="button" aria-label="Search">
+          <span class="search-btn-left">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="search-btn-text" id="search-trigger-label">搜索文档...</span>
+          </span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <a class="icon-btn md-link" href="API_REFERENCE.md" target="_blank" rel="noopener" title="Markdown">MD</a>
+
+        <button class="icon-btn" id="lang-btn" type="button" title="Switch Language / 切换语言">EN</button>
+
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Toggle Theme"></button>
+      </div>
     </div>
   </header>
+
+  <!-- Mobile sticky "On this page" bar -->
+  <div class="mobile-toc-bar" id="mobile-toc-bar">
+    <button class="mobile-toc-toggle" id="mobile-toc-toggle" type="button">
+      <span id="mobile-toc-label">本页目录</span>
+      <svg class="ico" id="mobile-toc-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="mobile-toc-drop" id="mobile-toc-drop"></div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
   <div class="shell">
     <aside class="sidebar" id="sidebar"></aside>
@@ -46,18 +61,18 @@
     <aside class="toc" id="toc-root"></aside>
   </div>
 
-  <!-- Ctrl+K Command Palette Search Modal -->
+  <!-- Ctrl+K Command Palette -->
   <div class="modal-backdrop" id="cmd-backdrop" aria-hidden="true">
     <div class="cmd-modal" role="dialog" aria-modal="true">
       <div class="cmd-input-row">
-        <span style="color:var(--text-dim);font-size:1rem">⌕</span>
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="cmd-input" class="cmd-input" type="search" placeholder="Search functions, aliases, hasl_*..." autocomplete="off">
         <span class="kbd">ESC</span>
       </div>
       <div class="cmd-results" id="cmd-results"></div>
       <div class="cmd-foot">
         <span id="cmd-count"></span>
-        <span><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">Enter</span></span>
+        <span class="kbd-hints"><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">Enter</span></span>
       </div>
     </div>
   </div>
