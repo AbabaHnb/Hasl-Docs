@@ -1,603 +1,1673 @@
-// Hasl Executor Bilingual (ZH / EN) Structured API & Feature Catalog
+// Auto-generated clean Synapse/GitBook-style bilingual catalog
 window.HASL_DOCS = {
-  ui: {
-    zh: {
-      pageTitle: "Hasl Executor — 官方 API 文档 · 调试器 · 沙箱与专属库指南",
-      menuBtn: "☰ 目录",
-      brandBadge: "debUNC 100% · 10 独家库",
-      searchPlaceholder: "搜索任意 API、别名、hasl_* 方法（支持中英文，如 hookproto, sandbox, 断点）...",
-      themeToLight: "☀️ 浅色",
-      themeToDark: "🌙 深色",
-      langToggle: "EN",
-      navCore: "核心特色指南",
-      navOverview: "概览与快速入口",
-      navSandbox: "运行时沙箱与回滚",
-      navDebugger: "双模断点调试器",
-      navWatch: "监视树与数据断点",
-      navAdvanced: "高阶扩展库实战",
-      navUnique: "10 个专属 hasl_* 库",
-      navApi: "全量 API 参考 (14 类)",
-      heroTitleSuffix: "开发者与 API 完整手册",
-      heroDesc:
-        '覆盖 Hasl 全部公开 Luau 全局函数、经典兼容层（<code>syn.*</code> / <code>bit.*</code>）、独创<strong>双模源码/游戏脚本断点调试器</strong>、<strong>8 位细粒度权限沙箱与原子回滚系统</strong>，以及 <strong>10 个专属 <code>hasl_*</code> 工具库</strong>与 <code>raknet</code> / <code>getoriginalenv</code> / <code>DrawingImmediate</code> 实战教程。',
-      stat1: "公开方法、别名与重载",
-      stat2: '独家 <code>hasl_*</code> 研发与逆向库',
-      stat3: "debUNC 100% · sUNC 全量回归通过",
-      stat4: "实时权限门禁 & LIFO 原子回滚",
-      fc1Title: "运行时沙箱与一键回滚",
-      fc1Desc: "轻量追踪零污染 + 严格沙箱 Shadow Globals，随时暂停、审计越权、实景提权或原子清空全部副作用。",
-      fc2Title: "双模断点调试器",
-      fc2Desc: "支持自写脚本逐行单步（F5/F10/F11）、条件/日志断点、热改变量，更支持直挂游戏内真实脚本活体断点。",
-      fc3Title: "全套独家工具库",
-      fc3Desc: "覆盖性能热点剖析、实例快照 Diff、Hook 统一账本、多源 CDN 路由、GC 检索、3D 射线探针与全图脚本导出。",
-      fc4Title: "全量可检索 API 手册",
-      fc4Desc: '按 <code>Ctrl+K</code> 秒级检索全部 14 大类标准接口、别名、<code>raknet</code>、<code>oth</code>、<code>DrawingImmediate</code> 与兼容层。',
-      clearFilter: "清空筛选",
-      s1Head: '一、运行时脚本沙箱与原子回滚（<code>hasl_sandbox</code>）',
-      s1Badge: "16 个原生 API",
-      s1Sub: 'Hasl 为每个运行的脚本分配唯一 <code>scriptId</code>，全程追踪其创建的线程、连接、Hook、实例与属性变更，并提供两套运行模式：',
-      s1Mode1Title: "1. 轻量追踪模式（默认常开）",
-      s1Mode1Desc: '通过 <code>hasl_sandbox.set_strict_mode(false)</code> 保持默认开启。<strong>零闭包身份污染</strong>，完全兼容严苛的 UNC/sUNC 检测，同时仍支持暂停、恢复与 <code>stop_and_rollback(sid)</code> 一键清理资源。',
-      s1Mode2Title: "2. 严格沙箱模式（隔离审查）",
-      s1Mode2Desc: '通过 <code>hasl_sandbox.set_strict_mode(true)</code> 开启。自动隔离 <code>_G</code> / <code>getgenv()</code>（Shadow Globals 不污染真实环境），代理 <code>task.*</code> / <code>Instance.new</code>，并按 <strong>8 位权限位掩码</strong> 实时拦截越权调用。',
-      permCalcTitle: "交互式 8 位权限掩码计算器",
-      presetSafe: "PermSafeDefault (5)",
-      presetLocal: "仅本地场景 (7)",
-      presetLocalFs: "本地 + 文件 (39)",
-      presetAll: "PermAll (255)",
-      presetNone: "全部拒绝 (0)",
-      copyConfig: "复制配置代码",
-      copyBtn: "复制",
-      copiedBtn: "已复制",
-      codeSandboxTitle: "Luau 实战 · 隔离审查未知脚本、审计越权日志并一键原子回滚",
-      s2Head: '二、双模断点调试器（<code>hasl_debug</code>）',
-      s2Badge: "21 个原生 API",
-      s2Sub: "Hasl 调试器同时支持<strong>执行器自写脚本源码级单步调试</strong>与<strong>游戏内真实脚本活体断点挂钩</strong>，并内置 ImGui 面板可视化交互。",
-      hkF5: "Continue 继续",
-      hkF10: "Step Over 单步跳过",
-      hkF11: "Step Into 单步步入",
-      hkSF11: "Step Out 跳出函数",
-      hkGutterKey: "点击行号槽",
-      hkGutter: "切换断点",
-      s2ModeATitle: "模式 A · 执行器源码级调试（17 API）",
-      s2ModeADesc: '通过 <code>hasl_debug.run(src, "@name")</code> 编译行级陷阱：支持普通行断点、条件断点、<code>{expr}</code> 插值日志点、异常自动中断（<code>break_on_error</code>）、栈帧切换、热改局部变量/Upvalue 与暂停态 REPL。',
-      s2ModeBTitle: "模式 B · 游戏真实脚本活体调试（4 API）",
-      s2ModeBDesc: '通过 <code>game_scripts()</code> 与 <code>attach_game_script()</code> 直接挂钩正在运行的 <code>LocalScript</code> / <code>ModuleScript</code> 闭包，暂停时直接读写 <code>arg1..argN</code>、<code>args</code>、命名形参与活跃 Upvalue 表 <code>_U</code>。',
-      codeDebugATitle: "Luau 实战 A · 条件断点 + 日志点插值 + 暂停态 REPL 与热改局部变量",
-      codeDebugBTitle: "Luau 实战 B · 对游戏内真实 ModuleScript / LocalScript 挂载活体日志点",
-      s3Head: '三、实时监视树与 <code>__newindex</code> 数据断点（<code>hasl_watch</code>）',
-      s3Badge: "7 个原生 API",
-      s3Sub: '当需要定位“到底哪段代码篡改了某个表字段或实例属性”时，使用 <code>hasl_watch.set_bp</code> 直接拦截写入并抓取旧值、新值与完整调用栈。',
-      codeWatchTitle: "Luau 实战 · 安装字段写入数据断点并捕获调用栈",
-      s4Head: '四、全部 10 个 Hasl 专属 <code>hasl_*</code> 库完整参考',
-      s4Badge: "75 个独家方法",
-      codeUniqueTitle: "Luau 实战 · 性能剖析 (hasl_profiler) + 状态快照还原 (hasl_snapshot) + GC 检索 (hasl_gc)",
-      s5Head: "五、Hasl 高阶特色扩展库实战",
-      s5Badge: "底层增强能力",
-      codeAdvTitle: "Luau 实战 · getoriginalenv / hooksignal / hookproto / raknet / DrawingImmediate / 原生隐身 UI",
-      s6Head: "六、全量 API 分类参考手册（14 大类）",
-      s6Badge: "实时可搜索 · 按类别过滤",
-      chipAll: "全部方法",
-      chipUnique: "仅看 Hasl 独家 / 特色",
-      chipCore: "环境 / 实例 / 交互",
-      chipHooks: "闭包 / Hook / 信号 / Actor",
-      chipDebug: "Debug / 元表 / 脚本",
-      chipNet: "HTTP / WS / RakNet",
-      chipFs: "文件系统 / 对话框 / 杂项",
-      chipDraw: "加密 / 压缩 / Drawing",
-      chipCompat: "syn.* / bit.* / UI 保护",
-      thMethod: "方法签名",
-      thMethodAlias: "方法 / 别名",
-      thDesc: "说明",
-      badgeUnique: "Hasl 特色",
-      filterSummary: (n, q) => `筛选结果：共匹配 ${n} 项 API${q ? `（关键词：“${q}”）` : ""}`,
-      footerLeft: "Hasl Executor Documentation · 中英双语 · 深浅色主题 · 零外部 CDN 依赖"
+  "pages": [
+    {
+      "slug": "introduction",
+      "group": "Overview",
+      "group_zh": "概览",
+      "title": {
+        "en": "Introduction",
+        "zh": "简介"
+      },
+      "lead": {
+        "en": "API reference for the Hasl Luau execution environment, built-in libraries, debugger, and sandbox.",
+        "zh": "Hasl 执行环境、内置标准库、调试器与脚本沙箱的接口参考文档。"
+      },
+      "entries": []
     },
-    en: {
-      pageTitle: "Hasl Executor — Official API Docs · Debugger · Sandbox & Unique Libraries",
-      menuBtn: "☰ Menu",
-      brandBadge: "debUNC 100% · 10 Exclusive Libs",
-      searchPlaceholder: "Search any API, alias, or hasl_* method (EN/ZH, e.g. hookproto, sandbox, 断点)...",
-      themeToLight: "☀️ Light",
-      themeToDark: "🌙 Dark",
-      langToggle: "中文",
-      navCore: "Core Feature Guides",
-      navOverview: "Overview & Quick Start",
-      navSandbox: "Runtime Sandbox & Rollback",
-      navDebugger: "Dual-Mode Debugger",
-      navWatch: "Watch Tree & Data BPs",
-      navAdvanced: "Advanced Extension Libs",
-      navUnique: "10 Exclusive hasl_* Libs",
-      navApi: "Full API Reference (14)",
-      heroTitleSuffix: "Developer & API Reference",
-      heroDesc:
-        'Complete documentation for every public Luau global, classic compatibility layers (<code>syn.*</code> / <code>bit.*</code>), Hasl’s <strong>Dual-Mode Source & In-Game Breakpoint Debugger</strong>, <strong>8-Bit Permission Sandbox & Atomic Rollback</strong>, plus all <strong>10 exclusive <code>hasl_*</code> libraries</strong> and <code>raknet</code> / <code>getoriginalenv</code> / <code>DrawingImmediate</code>.',
-      stat1: "Public APIs, Aliases & Overloads",
-      stat2: 'Exclusive <code>hasl_*</code> Dev & RE Libs',
-      stat3: "debUNC 100% · Zero sUNC Regression",
-      stat4: "Live Permission Gate & LIFO Rollback",
-      fc1Title: "Runtime Sandbox & Atomic Rollback",
-      fc1Desc: "Zero-pollution lightweight tracking + Strict Sandbox Shadow Globals. Pause, audit blocked calls, unlock live, or atomically revert every side effect.",
-      fc2Title: "Dual-Mode Breakpoint Debugger",
-      fc2Desc: "Line/conditional/logpoint stepping (F5/F10/F11), hot-editing locals & REPL for executor scripts, plus live breakpoint hooks on running in-game scripts.",
-      fc3Title: "10 Exclusive hasl_* Toolkits",
-      fc3Desc: "Call-chain profiler, Instance/table snapshot & diff, unified hook ledger, multi-CDN routing, native GC scanner, 3D raycast probe & full-game dumper.",
-      fc4Title: "Instant-Search Full API Catalog",
-      fc4Desc: 'Press <code>Ctrl+K</code> to search all 14 API categories, aliases, <code>raknet</code>, <code>oth</code>, <code>DrawingImmediate</code>, and compatibility layers.',
-      clearFilter: "Reset Filters",
-      s1Head: '1. Runtime Script Sandbox & Atomic Rollback (<code>hasl_sandbox</code>)',
-      s1Badge: "16 Native APIs",
-      s1Sub: 'Every script executed in Hasl receives a unique <code>scriptId</code> that tracks its threads, signal connections, hooks, created instances, and modified properties across two modes:',
-      s1Mode1Title: "1. Lightweight Tracking Mode (Default Always-On)",
-      s1Mode1Desc: 'Active by default with <code>hasl_sandbox.set_strict_mode(false)</code>. <strong>Zero closure identity pollution</strong> (passes strict UNC/sUNC checks) while still allowing pause, resume, and <code>stop_and_rollback(sid)</code>.',
-      s1Mode2Title: "2. Strict Sandbox Mode (Isolated Auditing)",
-      s1Mode2Desc: 'Enable via <code>hasl_sandbox.set_strict_mode(true)</code>. Isolates <code>_G</code> / <code>getgenv()</code> via Shadow Globals, proxies <code>task.*</code> / <code>Instance.new</code>, and enforces an <strong>8-bit permission gate</strong> in real time.',
-      permCalcTitle: "Interactive 8-Bit Permission Mask Calculator",
-      presetSafe: "PermSafeDefault (5)",
-      presetLocal: "Local Scene Only (7)",
-      presetLocalFs: "Local + Files (39)",
-      presetAll: "PermAll (255)",
-      presetNone: "Deny All (0)",
-      copyConfig: "Copy Snippet",
-      copyBtn: "Copy",
-      copiedBtn: "Copied",
-      codeSandboxTitle: "Luau Recipe · Isolate Untrusted Scripts, Audit Blocked Calls & Atomic Rollback",
-      s2Head: '2. Dual-Mode Breakpoint Debugger (<code>hasl_debug</code>)',
-      s2Badge: "21 Native APIs",
-      s2Sub: "Hasl ships with both a <strong>source-level step debugger for executor scripts</strong> and a <strong>live hook debugger for running Roblox scripts</strong>, paired with an ImGui overlay panel.",
-      hkF5: "Continue",
-      hkF10: "Step Over",
-      hkF11: "Step Into",
-      hkSF11: "Step Out",
-      hkGutterKey: "Click Gutter",
-      hkGutter: "Toggle Breakpoint",
-      s2ModeATitle: "Mode A · Executor Source-Level Debugging (17 APIs)",
-      s2ModeADesc: 'Compile with line traps via <code>hasl_debug.run(src, "@name")</code>: line/conditional breakpoints, <code>{expr}</code> logpoints, <code>break_on_error</code> exception breaks, frame switching, live local/upvalue editing & paused REPL.',
-      s2ModeBTitle: "Mode B · Live In-Game Script Debugging (4 APIs)",
-      s2ModeBDesc: 'Scan and attach breakpoints to live <code>LocalScript</code> / <code>ModuleScript</code> closures via <code>game_scripts()</code> & <code>attach_game_script()</code>, inspecting real <code>arg1..argN</code>, <code>args</code>, named params, and live upvalues <code>_U</code>.',
-      codeDebugATitle: "Luau Recipe A · Conditional Breakpoint + Logpoint + Paused REPL & Hot-Edit Locals",
-      codeDebugBTitle: "Luau Recipe B · Attach Non-Intrusive Logpoint to Live In-Game ModuleScript",
-      s3Head: '3. Live Watch Tree & <code>__newindex</code> Data Breakpoints (<code>hasl_watch</code>)',
-      s3Badge: "7 Native APIs",
-      s3Sub: 'Need to find out <em>who</em> mutated a table field or instance property? Install a <code>__newindex</code> data breakpoint via <code>hasl_watch.set_bp</code> to capture old/new values and full call stacks.',
-      codeWatchTitle: "Luau Recipe · Data Write Breakpoint with Call-Stack Capture",
-      s4Head: '4. All 10 Exclusive <code>hasl_*</code> Libraries Reference',
-      s4Badge: "75 Exclusive Methods",
-      codeUniqueTitle: "Luau Recipe · Profiler (hasl_profiler) + Snapshot Revert (hasl_snapshot) + Native GC Scan (hasl_gc)",
-      s5Head: "5. Advanced Hasl Extension Libraries",
-      s5Badge: "Low-Level Power Tools",
-      codeAdvTitle: "Luau Recipe · getoriginalenv / hooksignal / hookproto / raknet / DrawingImmediate / Native Protected UI",
-      s6Head: "6. Full Categorized API Reference (14 Categories)",
-      s6Badge: "Live Search · Category Filters",
-      chipAll: "All APIs",
-      chipUnique: "Hasl Exclusive Only",
-      chipCore: "Env / Instances / Interact",
-      chipHooks: "Closures / Hooks / Signals / Actors",
-      chipDebug: "Debug / Metatable / Scripts",
-      chipNet: "HTTP / WS / RakNet",
-      chipFs: "Filesystem / Dialogs / Misc",
-      chipDraw: "Crypt / Compression / Drawing",
-      chipCompat: "syn.* / bit.* / UI Protect",
-      thMethod: "Signature",
-      thMethodAlias: "Method / Aliases",
-      thDesc: "Description",
-      badgeUnique: "Hasl Exclusive",
-      filterSummary: (n, q) => `Showing ${n} matching APIs${q ? ` for "${q}"` : ""}`,
-      footerLeft: "Hasl Executor Documentation · Bilingual ZH/EN · Dark/Light Theme · Zero External CDN"
+    {
+      "slug": "environment",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Environment",
+        "zh": "全局与线程环境"
+      },
+      "lead": {
+        "en": "Functions for accessing global environments, thread identities, compilation, and teleport queues.",
+        "zh": "用于访问全局环境表、线程权限等级、代码编译及切服队列的函数。"
+      },
+      "entries": [
+        {
+          "name": "getgenv",
+          "sig": "<table<string, any>> getgenv()",
+          "aliases": [
+            "getglobalenv"
+          ],
+          "en": "Returns the shared global environment table used by executor threads.",
+          "zh": "返回所有执行器脚本共享的全局环境表。"
+        },
+        {
+          "name": "getrenv",
+          "sig": "<table<string, any>> getrenv()",
+          "aliases": [],
+          "en": "Returns the global environment table used by Roblox scripts.",
+          "zh": "返回 Roblox 游戏脚本使用的原生全局环境表。"
+        },
+        {
+          "name": "gettenv",
+          "sig": "<table<string, any>> gettenv(<thread?> thread)",
+          "aliases": [
+            "getthreadenv"
+          ],
+          "en": "Returns the environment table of `thread`, or the current thread if omitted.",
+          "zh": "返回指定线程 `thread` 的环境表；省略参数时返回当前线程环境表。"
+        },
+        {
+          "name": "getoriginalenv",
+          "sig": "<table | Instance> getoriginalenv(<Instance | table?> target)",
+          "aliases": [],
+          "en": "When called with no arguments, returns a read-only snapshot of the initial unhooked environment. When passed an `Instance` or `table`, returns a proxy that bypasses metamethod hooks.",
+          "zh": "无参调用时返回初始未受 Hook 修改的只读全局环境快照；传入 `Instance` 或 `table` 时返回绕过元方法 Hook 的代理对象。",
+          "example": "local env = getoriginalenv()\nlocal Players = getoriginalenv(game:GetService(\"Players\"))\nprint(Players.LocalPlayer.Name)"
+        },
+        {
+          "name": "getrenvglobal",
+          "sig": "<any> getrenvglobal(<string> key)",
+          "aliases": [],
+          "en": "Reads `key` directly from the Roblox global environment.",
+          "zh": "直接从 Roblox 原生全局环境中读取 `key` 对应的值。"
+        },
+        {
+          "name": "getrenvshared",
+          "sig": "<table> getrenvshared()",
+          "aliases": [],
+          "en": "Returns the Roblox `shared` table.",
+          "zh": "返回 Roblox 原生环境的 `shared` 表。"
+        },
+        {
+          "name": "loadstring",
+          "sig": "<function?, string?> loadstring(<string> source, <string?> chunkname)",
+          "aliases": [],
+          "en": "Compiles `source` into a callable Luau chunk using the global environment. Returns `nil` and the error message if compilation fails.",
+          "zh": "将源码 `source` 编译为绑定全局环境的可调用函数；若编译失败则返回 `nil` 与错误消息。"
+        },
+        {
+          "name": "dofile",
+          "sig": "<...any> dofile(<string> path)",
+          "aliases": [],
+          "en": "Loads and executes the Luau file at `path` within the workspace directory.",
+          "zh": "加载并立即执行 `workspace` 目录内 `path` 指定的脚本文件。"
+        },
+        {
+          "name": "identifyexecutor",
+          "sig": "<string, string> identifyexecutor()",
+          "aliases": [
+            "getexecutorname",
+            "getexecutorversion"
+          ],
+          "en": "Returns the executor name and version string.",
+          "zh": "返回当前执行器的名称与版本号字符串。"
+        },
+        {
+          "name": "getthreadidentity",
+          "sig": "<number> getthreadidentity()",
+          "aliases": [
+            "getidentity",
+            "getthreadcontext",
+            "syn.get_thread_identity"
+          ],
+          "en": "Returns the security identity level of the current thread.",
+          "zh": "返回当前线程的权限等级（Identity）。"
+        },
+        {
+          "name": "setthreadidentity",
+          "sig": "<void> setthreadidentity(<number> identity)",
+          "aliases": [
+            "setidentity",
+            "setthreadcontext",
+            "syn.set_thread_identity"
+          ],
+          "en": "Sets the security identity level and capability mask of the current thread.",
+          "zh": "设置当前线程的权限等级（Identity）及对应的 Capability 权限位。"
+        },
+        {
+          "name": "queue_on_teleport",
+          "sig": "<void> queue_on_teleport(<string> script)",
+          "aliases": [
+            "queueonteleport",
+            "syn.queue_on_teleport"
+          ],
+          "en": "Queues `script` to run automatically after the local player teleports to another place.",
+          "zh": "将源码 `script` 加入队列，在本地玩家传送至新服务器后自动执行。"
+        },
+        {
+          "name": "clearteleportqueue",
+          "sig": "<void> clearteleportqueue()",
+          "aliases": [
+            "clear_teleport_queue",
+            "clearqueueonteleport",
+            "syn.clear_teleport_queue"
+          ],
+          "en": "Clears all scripts currently waiting in the teleport queue.",
+          "zh": "清空传送队列中所有待执行的脚本。"
+        },
+        {
+          "name": "trampolinecall",
+          "sig": "<...any> trampolinecall(<function> func, <...any> ...)",
+          "aliases": [
+            "trampoline_call",
+            "syn.trampoline_call"
+          ],
+          "en": "Calls `func` with the provided arguments on a clean call frame.",
+          "zh": "在独立的调用栈帧上以给定参数调用 `func` 并返回其结果。"
+        },
+        {
+          "name": "secure_call",
+          "sig": "<...any> secure_call(<function> func, <LuaSourceContainer> script, <...any> ...)",
+          "aliases": [
+            "syn.secure_call"
+          ],
+          "en": "Invokes `func` while spoofing the thread context and environment to match `script`.",
+          "zh": "模拟目标脚本 `script` 的线程身份与环境上下文并调用 `func`。"
+        }
+      ]
+    },
+    {
+      "slug": "closures",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Closures & Hooks",
+        "zh": "闭包与 Hook"
+      },
+      "lead": {
+        "en": "Functions for inspecting, wrapping, cloning, and hooking C and Luau closures.",
+        "zh": "用于检测、包装、克隆及替换 C 闭包与 Luau 闭包的函数。"
+      },
+      "entries": [
+        {
+          "name": "checkcaller",
+          "sig": "<boolean> checkcaller()",
+          "aliases": [],
+          "en": "Returns whether the currently executing function was invoked from an executor thread.",
+          "zh": "返回当前正在执行的函数是否由执行器线程发起调用。"
+        },
+        {
+          "name": "iscclosure",
+          "sig": "<boolean> iscclosure(<function> func)",
+          "aliases": [],
+          "en": "Returns whether `func` is a C closure.",
+          "zh": "返回 `func` 是否为 C 闭包。"
+        },
+        {
+          "name": "islclosure",
+          "sig": "<boolean> islclosure(<function> func)",
+          "aliases": [],
+          "en": "Returns whether `func` is a Luau closure.",
+          "zh": "返回 `func` 是否为 Luau 闭包。"
+        },
+        {
+          "name": "isnewcclosure",
+          "sig": "<boolean> isnewcclosure(<function> func)",
+          "aliases": [],
+          "en": "Returns whether `func` was created by `newcclosure`.",
+          "zh": "返回 `func` 是否由 `newcclosure` 包装生成。"
+        },
+        {
+          "name": "isexecutorclosure",
+          "sig": "<boolean> isexecutorclosure(<function> func)",
+          "aliases": [
+            "checkclosure",
+            "isourclosure"
+          ],
+          "en": "Returns whether `func` was created by Hasl.",
+          "zh": "返回 `func` 是否由执行器创建。"
+        },
+        {
+          "name": "newcclosure",
+          "sig": "<function> newcclosure(<function> func, <string?> debugname)",
+          "aliases": [],
+          "en": "Wraps a Luau function in a yieldable C closure.",
+          "zh": "将 Luau 函数包装为支持让出（yield）的 C 闭包。"
+        },
+        {
+          "name": "newlclosure",
+          "sig": "<function> newlclosure(<function> func, <string?> debugname)",
+          "aliases": [],
+          "en": "Wraps `func` in a Luau closure.",
+          "zh": "将函数 `func` 包装为一个新的 Luau 闭包。"
+        },
+        {
+          "name": "clonefunction",
+          "sig": "<function> clonefunction(<function> func)",
+          "aliases": [
+            "cloneclosure"
+          ],
+          "en": "Creates a distinct closure with the same behavior and upvalues as `func`.",
+          "zh": "基于 `func` 生成一个新的独立闭包副本。"
+        },
+        {
+          "name": "compareclosures",
+          "sig": "<boolean> compareclosures(<function> a, <function> b)",
+          "aliases": [
+            "comparefunctions"
+          ],
+          "en": "Returns whether closures `a` and `b` reference the same underlying function.",
+          "zh": "比较两个闭包是否指向相同的底层 C 函数或 Luau 原型。"
+        },
+        {
+          "name": "hookfunction",
+          "sig": "<function> hookfunction(<function> target, <function> hook)",
+          "aliases": [
+            "hookfunc",
+            "replaceclosure"
+          ],
+          "en": "Redirects calls to `target` to `hook` instead, and returns a function referencing the original behavior of `target`.",
+          "zh": "将对 `target` 的调用重定向到 `hook`，并返回可用于调用 `target` 原始实现的引用函数。",
+          "example": "local old\nold = hookfunction(warn, function(...)\n    return old(\"[hooked]\", ...)\nend)"
+        },
+        {
+          "name": "restorefunction",
+          "sig": "<void> restorefunction(<function> target)",
+          "aliases": [
+            "restorefunc",
+            "restoreclosure"
+          ],
+          "en": "Restores `target` to its original state prior to `hookfunction`.",
+          "zh": "将已被 `hookfunction` 替换的函数恢复为原始状态。"
+        },
+        {
+          "name": "isfunctionhooked",
+          "sig": "<boolean> isfunctionhooked(<function> target)",
+          "aliases": [
+            "is_function_hooked",
+            "ishooked"
+          ],
+          "en": "Returns whether `target` is currently hooked.",
+          "zh": "返回 `target` 当前是否处于被 Hook 状态。"
+        },
+        {
+          "name": "hookmetamethod",
+          "sig": "<function> hookmetamethod(<Instance | table> object, <string> method, <function> hook)",
+          "aliases": [],
+          "en": "Hooks the metamethod `method` in `object`'s metatable with `hook`, returning the original metamethod.",
+          "zh": "替换 `object` 元表中的 `method` 元方法，并返回原元方法函数。",
+          "example": "local oldNamecall\noldNamecall = hookmetamethod(game, \"__namecall\", newcclosure(function(self, ...)\n    return oldNamecall(self, ...)\nend))"
+        },
+        {
+          "name": "hookproto",
+          "sig": "<void> hookproto(<function> proto, <function> hook)",
+          "aliases": [],
+          "en": "Redirects the underlying Luau `Proto` of `proto` to `hook`. Affects all existing and future closures instantiated from that prototype.",
+          "zh": "重定向 `proto` 底层 `Proto` 结构的字节码入口，对所有已实例化及后续新建的同原型闭包生效。"
+        },
+        {
+          "name": "isprotohooked",
+          "sig": "<boolean> isprotohooked(<function> proto)",
+          "aliases": [],
+          "en": "Returns whether the underlying `Proto` of `proto` is hooked.",
+          "zh": "返回 `proto` 的底层原型是否已被 `hookproto` 替换。"
+        },
+        {
+          "name": "restoreproto",
+          "sig": "<void> restoreproto(<function> proto)",
+          "aliases": [],
+          "en": "Restores a `Proto` previously modified by `hookproto`.",
+          "zh": "恢复被 `hookproto` 修改过的函数原型。"
+        },
+        {
+          "name": "hooksignal",
+          "sig": "<void> hooksignal(<RBXScriptSignal> signal, <function> callback)",
+          "aliases": [],
+          "en": "Installs a pre-fire interceptor `callback(info, ...)` on `signal`. Returning `false` suppresses connection callbacks for that invocation.",
+          "zh": "在 `signal` 触发连接前执行 `callback(info, ...)`；若回调显式返回 `false`，则取消本次信号的连接派发。"
+        },
+        {
+          "name": "issignalhooked",
+          "sig": "<boolean> issignalhooked(<RBXScriptSignal> signal)",
+          "aliases": [],
+          "en": "Returns whether `signal` has an active `hooksignal` callback.",
+          "zh": "返回 `signal` 是否已挂载 `hooksignal` 回调。"
+        },
+        {
+          "name": "restoresignal",
+          "sig": "<void> restoresignal(<RBXScriptSignal> signal)",
+          "aliases": [],
+          "en": "Removes the `hooksignal` interceptor from `signal`.",
+          "zh": "移除 `signal` 上的 `hooksignal` 拦截回调。"
+        },
+        {
+          "name": "oth.hook",
+          "sig": "<function> oth.hook(<function> target, <function> hook)",
+          "aliases": [
+            "syn.oth.hook"
+          ],
+          "en": "Hooks `target` and runs `hook` on an isolated off-thread state. Related helpers: `oth.unhook(target)`, `oth.is_hook_thread(th?)`, `oth.get_original_thread()`, `oth.get_root_callback(fn)`.",
+          "zh": "替换 `target` 并在独立线程上下文中执行 `hook`。配套辅助函数：`oth.unhook(target)`、`oth.is_hook_thread(th?)`、`oth.get_original_thread()`、`oth.get_root_callback(fn)`。"
+        },
+        {
+          "name": "protectclosure",
+          "sig": "<function> protectclosure(<function> func)",
+          "aliases": [],
+          "en": "Prevents `func` from being hooked by subsequent `hookfunction` calls.",
+          "zh": "标记并保护 `func`，使其无法被后续的 `hookfunction` 调用替换。"
+        },
+        {
+          "name": "setstackhidden",
+          "sig": "<void> setstackhidden(<function> func, <boolean> hidden)",
+          "aliases": [
+            "isstackhidden"
+          ],
+          "en": "Hides or unhides `func` from Luau stack traces and `debug.info` queries.",
+          "zh": "设置 `func` 是否在调用栈回溯与 `debug.info` 查询中隐藏。"
+        },
+        {
+          "name": "filtergc",
+          "sig": "<table | any> filtergc(<string> type, <table> options, <boolean?> returnOne)",
+          "aliases": [],
+          "en": "Filters garbage-collected `function` or `table` objects matching `options` (`Name`, `IgnoreExecutor`, `Hash`, `Constants`, `Upvalues`, `Keys`, `Values`, `KeyValuePairs`, `Metatable`).",
+          "zh": "在 GC 中按 `options` 条件筛选 `\"function\"` 或 `\"table\"` 对象；`returnOne` 为 `true` 时仅返回首个匹配项。"
+        }
+      ]
+    },
+    {
+      "slug": "metatable",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Metatable & GC",
+        "zh": "元表与 GC"
+      },
+      "lead": {
+        "en": "Raw metatable access, table mutability flags, namecall inspection, and Luau GC traversal.",
+        "zh": "原始元表读写、表只读标志修改、`__namecall` 方法名访问与 Luau GC 对象遍历。"
+      },
+      "entries": [
+        {
+          "name": "getrawmetatable",
+          "sig": "<table?> getrawmetatable(<any> object)",
+          "aliases": [
+            "debug.getmetatable"
+          ],
+          "en": "Returns the metatable of `object`, bypassing `__metatable`.",
+          "zh": "绕过 `__metatable` 字段返回 `object` 的真实元表。"
+        },
+        {
+          "name": "setrawmetatable",
+          "sig": "<any> setrawmetatable(<any> object, <table?> metatable)",
+          "aliases": [
+            "debug.setmetatable"
+          ],
+          "en": "Sets the metatable of `object` to `metatable`, bypassing `__metatable` and read-only checks.",
+          "zh": "绕过 `__metatable` 与只读限制，将 `object` 的元表设为 `metatable`。"
+        },
+        {
+          "name": "setreadonly",
+          "sig": "<void> setreadonly(<table> tbl, <boolean> readonly)",
+          "aliases": [
+            "makereadonly",
+            "makewritable",
+            "makewriteable"
+          ],
+          "en": "Sets whether `tbl` is frozen (read-only).",
+          "zh": "设置表 `tbl` 的只读（frozen）状态。"
+        },
+        {
+          "name": "isreadonly",
+          "sig": "<boolean> isreadonly(<table> tbl)",
+          "aliases": [
+            "iswritable",
+            "iswriteable"
+          ],
+          "en": "Returns whether `tbl` is marked read-only. `iswritable(tbl)` returns the inverse.",
+          "zh": "返回表 `tbl` 是否处于只读状态；`iswritable(tbl)` 返回相反布尔值。"
+        },
+        {
+          "name": "getnamecallmethod",
+          "sig": "<string?> getnamecallmethod()",
+          "aliases": [],
+          "en": "Returns the method name invoked on `self` inside a `__namecall` metamethod hook.",
+          "zh": "在 `__namecall` 钩子中返回当前调用的方法名。"
+        },
+        {
+          "name": "setnamecallmethod",
+          "sig": "<void> setnamecallmethod(<string> method)",
+          "aliases": [],
+          "en": "Changes the method name that will be dispatched when forwarding a `__namecall` invocation.",
+          "zh": "在 `__namecall` 钩子中修改即将向下转发的方法名。"
+        },
+        {
+          "name": "getgc",
+          "sig": "<table<any>> getgc(<boolean?> includeTables)",
+          "aliases": [],
+          "en": "Returns a list of live Luau GC objects. Includes tables and userdatas when `includeTables` is `true`.",
+          "zh": "返回当前存活的 GC 对象列表；当 `includeTables` 为 `true` 时包含表与 userdata。"
+        },
+        {
+          "name": "getreg",
+          "sig": "<table<any, any>> getreg()",
+          "aliases": [
+            "debug.getregistry"
+          ],
+          "en": "Returns the Lua registry table.",
+          "zh": "返回底层 Lua 注册表（Registry）。"
+        }
+      ]
+    },
+    {
+      "slug": "debug",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Debug",
+        "zh": "Debug 与字节码自省"
+      },
+      "lead": {
+        "en": "Bytecode constant, upvalue, prototype, and call-stack frame inspection functions. Also exposed directly in the global table.",
+        "zh": "用于读写常量表、Upvalue、子原型及调用栈帧的自省函数（同时导出于全局表）。"
+      },
+      "entries": [
+        {
+          "name": "debug.getinfo",
+          "sig": "<DebugInfo> debug.getinfo(<function | number> target)",
+          "aliases": [
+            "getinfo"
+          ],
+          "en": "Returns debug metadata (`source`, `short_src`, `func`, `what`, `linedefined`, `currentline`, `name`, `nups`, `numparams`, `is_vararg`) for a function or stack level.",
+          "zh": "返回指定函数或调用栈层级的调试信息表（含 `source`、`short_src`、`func`、`what`、`linedefined`、`currentline`、`name`、`nups`、`numparams`、`is_vararg`）。"
+        },
+        {
+          "name": "debug.getconstants",
+          "sig": "<table<any>> debug.getconstants(<function | number> target)",
+          "aliases": [
+            "getconstants",
+            "debug.getconstantcount"
+          ],
+          "en": "Returns the constant table of the Luau function or stack level `target`.",
+          "zh": "返回指定 Luau 函数或栈层级 `target` 的常量池表。"
+        },
+        {
+          "name": "debug.getconstant",
+          "sig": "<any> debug.getconstant(<function | number> target, <number> index)",
+          "aliases": [
+            "getconstant"
+          ],
+          "en": "Returns the constant at `index` in the constant table of `target`.",
+          "zh": "读取 `target` 常量池中索引为 `index` 的常量。"
+        },
+        {
+          "name": "debug.setconstant",
+          "sig": "<void> debug.setconstant(<function | number> target, <number> index, <any> value)",
+          "aliases": [
+            "setconstant"
+          ],
+          "en": "Sets the constant at `index` in `target` to `value`.",
+          "zh": "将 `target` 常量池中索引为 `index` 的常量修改为 `value`。"
+        },
+        {
+          "name": "debug.getupvalues",
+          "sig": "<table<any>> debug.getupvalues(<function | number> target)",
+          "aliases": [
+            "getupvalues",
+            "debug.getupvaluecount"
+          ],
+          "en": "Returns all upvalues of `target`.",
+          "zh": "返回 `target` 的全部 Upvalue 列表。"
+        },
+        {
+          "name": "debug.getupvalue",
+          "sig": "<any> debug.getupvalue(<function | number> target, <number> index)",
+          "aliases": [
+            "getupvalue"
+          ],
+          "en": "Returns the upvalue at `index` in `target`.",
+          "zh": "读取 `target` 中第 `index` 个 Upvalue 的值。"
+        },
+        {
+          "name": "debug.setupvalue",
+          "sig": "<void> debug.setupvalue(<function | number> target, <number> index, <any> value)",
+          "aliases": [
+            "setupvalue",
+            "debug.setupvalues"
+          ],
+          "en": "Sets the upvalue at `index` in `target` to `value`.",
+          "zh": "将 `target` 中第 `index` 个 Upvalue 的值设为 `value`。"
+        },
+        {
+          "name": "debug.getprotos",
+          "sig": "<table<function>> debug.getprotos(<function | number> target)",
+          "aliases": [
+            "getprotos",
+            "debug.getprotosinfo"
+          ],
+          "en": "Returns child prototypes defined inside `target`.",
+          "zh": "返回定义在 `target` 内部的全部子函数原型列表。"
+        },
+        {
+          "name": "debug.getproto",
+          "sig": "<function | table<function>> debug.getproto(<function | number> target, <number> index, <boolean?> active)",
+          "aliases": [
+            "getproto",
+            "debug.setproto"
+          ],
+          "en": "Returns the child prototype at `index`. When `active` is `true`, returns a table of all live closures instantiated from that prototype.",
+          "zh": "返回第 `index` 个子原型；当 `active` 为 `true` 时，从 GC 中查找并返回该原型所有活跃闭包实例。"
+        },
+        {
+          "name": "debug.getstack",
+          "sig": "<any | table<any>> debug.getstack(<number> level, <number?> index)",
+          "aliases": [
+            "getstack",
+            "debug.getstacksize"
+          ],
+          "en": "Returns the register value at `index` in stack frame `level`, or the entire stack frame table if `index` is omitted.",
+          "zh": "返回栈层级 `level` 中第 `index` 个寄存器的值；省略 `index` 时返回整帧寄存器表。"
+        },
+        {
+          "name": "debug.setstack",
+          "sig": "<void> debug.setstack(<number> level, <number> index, <any> value)",
+          "aliases": [
+            "setstack"
+          ],
+          "en": "Writes `value` to stack register `index` at stack frame `level`.",
+          "zh": "将栈层级 `level` 的第 `index` 个寄存器修改为 `value`。"
+        },
+        {
+          "name": "debug.getlocal",
+          "sig": "<string?, any> debug.getlocal(<number> level, <number> index)",
+          "aliases": [
+            "getlocal",
+            "setlocal",
+            "debug.setlocal"
+          ],
+          "en": "Reads or writes local variable slots at stack frame `level`.",
+          "zh": "读取或写入调用栈层级 `level` 中的局部变量槽位。"
+        },
+        {
+          "name": "debug.isvalidlevel",
+          "sig": "<boolean> debug.isvalidlevel(<number> level)",
+          "aliases": [
+            "debug.getcallstack"
+          ],
+          "en": "Returns whether `level` refers to an active stack frame.",
+          "zh": "检查 `level` 是否为当前线程的有效调用栈深度。"
+        },
+        {
+          "name": "getfunctionbytecode",
+          "sig": "<string> getfunctionbytecode(<function> func)",
+          "aliases": [
+            "dumpbytecode"
+          ],
+          "en": "Serializes the Luau prototype of `func` into raw bytecode.",
+          "zh": "将 Luau 函数 `func` 的原型序列化为原始字节码字符串。"
+        },
+        {
+          "name": "getfunctionhash",
+          "sig": "<string> getfunctionhash(<function> func)",
+          "aliases": [],
+          "en": "Returns the SHA-384 hex digest of `func`'s bytecode instructions and constants.",
+          "zh": "计算并返回 Luau 函数字节码与常量结构的 SHA-384 十六进制哈希。"
+        },
+        {
+          "name": "getobjectreferences",
+          "sig": "<table<any>> getobjectreferences(<any> target)",
+          "aliases": [
+            "getfunctionreferences",
+            "closureaddress",
+            "getclosureinfo"
+          ],
+          "en": "Returns live GC tables and closures holding a direct reference to `target`.",
+          "zh": "扫描并返回 GC 中所有直接引用 `target` 的存活表与闭包。"
+        }
+      ]
+    },
+    {
+      "slug": "scripts",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Scripts",
+        "zh": "脚本与反编译"
+      },
+      "lead": {
+        "en": "Functions for script environments, bytecode extraction, and Luau decompilation.",
+        "zh": "用于提取脚本环境、字节码、线程以及反编译源码的函数。"
+      },
+      "entries": [
+        {
+          "name": "decompile",
+          "sig": "<string> decompile(<LocalScript | ModuleScript | function | string> target)",
+          "aliases": [],
+          "en": "Decompiles a script instance, Luau closure, or bytecode string into readable Luau source.",
+          "zh": "将脚本实例、Luau 函数或字节码字符串反编译为可读的 Luau 源码。"
+        },
+        {
+          "name": "getscriptbytecode",
+          "sig": "<string> getscriptbytecode(<LocalScript | ModuleScript> script)",
+          "aliases": [
+            "dumpstring"
+          ],
+          "en": "Returns the decompressed raw Luau bytecode of `script`.",
+          "zh": "提取并返回目标脚本解压后的原始 Luau 字节码。"
+        },
+        {
+          "name": "getscriptclosure",
+          "sig": "<function> getscriptclosure(<LocalScript | ModuleScript> script)",
+          "aliases": [
+            "getscriptfunction"
+          ],
+          "en": "Loads the bytecode of `script` into a callable Luau closure without executing it.",
+          "zh": "加载 `script` 的字节码并返回对应的可调用函数（不自动执行）。"
+        },
+        {
+          "name": "getscripthash",
+          "sig": "<string> getscripthash(<LocalScript | ModuleScript> script)",
+          "aliases": [],
+          "en": "Returns the SHA-384 hex hash of `script`'s bytecode.",
+          "zh": "返回目标脚本字节码的 SHA-384 十六进制哈希值。"
+        },
+        {
+          "name": "getsenv",
+          "sig": "<table<string, any>> getsenv(<LocalScript | ModuleScript> script)",
+          "aliases": [
+            "getmenv"
+          ],
+          "en": "Returns the global environment table of a running `script` or loaded `ModuleScript`.",
+          "zh": "返回运行中脚本或已加载 `ModuleScript` 的环境表。"
+        },
+        {
+          "name": "getcallingscript",
+          "sig": "<BaseScript?> getcallingscript()",
+          "aliases": [],
+          "en": "Returns the Roblox script instance responsible for the current call stack.",
+          "zh": "返回发起当前调用的 Roblox 脚本实例。"
+        },
+        {
+          "name": "getrunningscripts",
+          "sig": "<table<LocalScript | ModuleScript>> getrunningscripts()",
+          "aliases": [
+            "getscripts",
+            "getmodules",
+            "getloadedmodules"
+          ],
+          "en": "Returns a list of scripts currently associated with an active Luau thread.",
+          "zh": "返回当前拥有活跃线程的所有脚本列表。"
+        },
+        {
+          "name": "getscriptfromthread",
+          "sig": "<BaseScript?> getscriptfromthread(<thread> co)",
+          "aliases": [
+            "getthreadscript",
+            "getscriptthread",
+            "getallthreads"
+          ],
+          "en": "Returns the script instance bound to thread `co`.",
+          "zh": "返回与指定协程 `co` 关联的脚本实例。"
+        }
+      ]
+    },
+    {
+      "slug": "instances",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Instances & Reflection",
+        "zh": "实例、缓存与反射"
+      },
+      "lead": {
+        "en": "Instance lookup, userdata reference caching, hidden property reflection, and world interaction.",
+        "zh": "实例查询、引用缓存控制、隐藏属性读写与场景交互函数。"
+      },
+      "entries": [
+        {
+          "name": "gethui",
+          "sig": "<Instance> gethui()",
+          "aliases": [
+            "get_hidden_gui"
+          ],
+          "en": "Returns a hidden GUI container isolated from standard game hierarchy enumeration.",
+          "zh": "返回独立于常规游戏层级遍历之外的隐藏 GUI 容器。"
+        },
+        {
+          "name": "cloneref",
+          "sig": "<Instance> cloneref(<Instance> object)",
+          "aliases": [
+            "clonereference"
+          ],
+          "en": "Returns a new userdata reference pointing to `object` such that `rawequal(object, copy)` is `false`.",
+          "zh": "创建指向同一底层引擎实例的新 userdata 引用（与原引用 `==` 为 `false`）。"
+        },
+        {
+          "name": "compareinstances",
+          "sig": "<boolean> compareinstances(<Instance> a, <Instance> b)",
+          "aliases": [],
+          "en": "Returns whether `a` and `b` point to the same underlying Roblox `Instance`.",
+          "zh": "判断两个实例引用（含 `cloneref` 副本）是否指向同一个底层 `Instance`。"
+        },
+        {
+          "name": "cache.invalidate",
+          "sig": "<void> cache.invalidate(<Instance> object)",
+          "aliases": [
+            "cache.iscached",
+            "cache.replace",
+            "cache.validate"
+          ],
+          "en": "Manages entries in the Luau Instance bridge cache (`invalidate`, `iscached`, `replace`, `validate`).",
+          "zh": "管理 Luau 实例桥接缓存（含 `invalidate`、`iscached`、`replace`、`validate`）。"
+        },
+        {
+          "name": "getinstances",
+          "sig": "<table<Instance>> getinstances()",
+          "aliases": [
+            "getnilinstances",
+            "getinstancesbyclass"
+          ],
+          "en": "Returns all live `Instance` objects in memory. `getnilinstances()` returns only instances whose `Parent` is `nil`.",
+          "zh": "返回内存中所有存活的 `Instance`；`getnilinstances()` 仅返回 `Parent` 为 `nil` 的实例。"
+        },
+        {
+          "name": "getcustomasset",
+          "sig": "<string> getcustomasset(<string> path, <boolean?> noCache)",
+          "aliases": [
+            "getsynasset",
+            "writecustomasset"
+          ],
+          "en": "Registers a workspace file and returns a `rbxasset://` content URI usable by GUI and Sound objects.",
+          "zh": "将 `workspace` 内的本地文件映射为可供图片或音频组件加载的 `rbxasset://` 资源地址。"
+        },
+        {
+          "name": "gethiddenproperty",
+          "sig": "<any, boolean> gethiddenproperty(<Instance> object, <string> property)",
+          "aliases": [],
+          "en": "Reads the value of `property` on `object` regardless of scriptability, returning the value and whether the property is hidden.",
+          "zh": "读取 `object` 上的非公开/隐藏属性 `property`，返回属性值及该属性是否为隐藏属性。"
+        },
+        {
+          "name": "sethiddenproperty",
+          "sig": "<boolean> sethiddenproperty(<Instance> object, <string> property, <any> value)",
+          "aliases": [],
+          "en": "Writes `value` to non-scriptable or hidden `property` on `object`, returning whether the property was hidden.",
+          "zh": "向 `object` 的非公开/隐藏属性 `property` 写入 `value`。"
+        },
+        {
+          "name": "isscriptable",
+          "sig": "<boolean?> isscriptable(<Instance> object, <string> property)",
+          "aliases": [
+            "setscriptable",
+            "getproperties",
+            "gethiddenproperties"
+          ],
+          "en": "Queries or modifies the scriptable flag on `object`'s `property` descriptor.",
+          "zh": "查询或通过 `setscriptable` 修改属性描述符的可脚本化标志。"
+        },
+        {
+          "name": "getcallbackvalue",
+          "sig": "<function?> getcallbackvalue(<Instance> object, <string> property)",
+          "aliases": [
+            "getcallbackmember",
+            "setcallbackvalue"
+          ],
+          "en": "Returns the callback assigned to write-only callback properties such as `RemoteFunction.OnClientInvoke` or `BindableFunction.OnInvoke`.",
+          "zh": "读取赋值给 `OnClientInvoke`、`OnInvoke` 等只写回调属性的函数。"
+        },
+        {
+          "name": "firetouchinterest",
+          "sig": "<void> firetouchinterest(<BasePart> partA, <BasePart> partB, <number | boolean> toggle)",
+          "aliases": [],
+          "en": "Simulates a physics touch event between `partA` and `partB` (`0` / `true` begins touch, `1` / `false` ends touch).",
+          "zh": "模拟两个 `BasePart` 之间的碰撞接触事件。"
+        },
+        {
+          "name": "fireproximityprompt",
+          "sig": "<void> fireproximityprompt(<ProximityPrompt> prompt, <number?> amount, <boolean?> skip)",
+          "aliases": [
+            "getproximitypromptduration",
+            "setproximitypromptduration"
+          ],
+          "en": "Triggers `prompt` immediately without holding down the interaction key.",
+          "zh": "直接触发指定的 `ProximityPrompt` 交互提示。"
+        },
+        {
+          "name": "fireclickdetector",
+          "sig": "<void> fireclickdetector(<ClickDetector> detector, <number?> distance, <string?> event)",
+          "aliases": [],
+          "en": "Fires `detector` (`MouseClick`, `RightMouseClick`, `MouseHoverEnter`, or `MouseHoverLeave`).",
+          "zh": "触发指定的 `ClickDetector` 点击或悬停事件。"
+        },
+        {
+          "name": "isnetworkowner",
+          "sig": "<boolean> isnetworkowner(<BasePart> part)",
+          "aliases": [
+            "setsimulationradius",
+            "getsimulationradius"
+          ],
+          "en": "Returns whether the local player currently owns physics simulation for `part`.",
+          "zh": "返回本地客户端当前是否拥有 `part` 的物理网络所有权。"
+        }
+      ]
+    },
+    {
+      "slug": "signals",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Signals & Actors",
+        "zh": "信号与 Actor"
+      },
+      "lead": {
+        "en": "RBXScriptSignal connection enumeration, signal firing/replication, and parallel Luau Actor execution.",
+        "zh": "信号连接枚举、本地触发、服务端信号复制及并行 Actor 虚拟机执行接口。"
+      },
+      "entries": [
+        {
+          "name": "getconnections",
+          "sig": "<table<Connection>> getconnections(<RBXScriptSignal> signal)",
+          "aliases": [
+            "getconnection",
+            "disableconnection",
+            "enableconnection",
+            "isconnectionenabled"
+          ],
+          "en": "Returns connection objects bound to `signal`. Each entry exposes `Function`, `State`, `Enabled`, `ForeignState`, `LuaConnection`, `Thread`, `:Fire(...)`, `:Defer(...)`, `:Disable()`, `:Enable()`, and `:Disconnect()`.",
+          "zh": "返回绑定在 `signal` 上的所有连接对象列表，支持读取 `Function` / `Thread` 及调用 `:Fire(...)`、`:Disable()`、`:Enable()`、`:Disconnect()`。"
+        },
+        {
+          "name": "firesignal",
+          "sig": "<void> firesignal(<RBXScriptSignal> signal, <...any> ...)",
+          "aliases": [],
+          "en": "Invokes all enabled Luau connections bound to `signal` with the supplied arguments.",
+          "zh": "以给定参数调用 `signal` 上所有已启用的连接回调。"
+        },
+        {
+          "name": "replicatesignal",
+          "sig": "<void> replicatesignal(<RBXScriptSignal> signal, <...any> ...)",
+          "aliases": [
+            "cansignalreplicate",
+            "getsignalarguments",
+            "getsignalargumentsinfo",
+            "getsignalwhitelist"
+          ],
+          "en": "Fires a replicable engine signal and replicates the event to the server.",
+          "zh": "触发支持网络同步的底层引擎信号并向服务端发送复制事件。"
+        },
+        {
+          "name": "getactors",
+          "sig": "<table<Actor>> getactors()",
+          "aliases": [
+            "get_actors",
+            "getdeletedactors",
+            "getactorthreads",
+            "getcurrentactor",
+            "isparallel"
+          ],
+          "en": "Returns all `Actor` instances in the game.",
+          "zh": "返回当前游戏中的所有 `Actor` 实例列表。"
+        },
+        {
+          "name": "run_on_actor",
+          "sig": "<void> run_on_actor(<Actor> actor, <string> script, <...any> ...)",
+          "aliases": [
+            "runonactor",
+            "run_on_thread",
+            "runonthread"
+          ],
+          "en": "Compiles and executes `script` on the parallel Luau state owned by `actor`.",
+          "zh": "在目标 `actor` 所属的并行 Luau 虚拟机中编译并运行 `script`。"
+        },
+        {
+          "name": "create_comm_channel",
+          "sig": "<number, BindableEvent> create_comm_channel()",
+          "aliases": [
+            "createcommchannel",
+            "get_comm_channel",
+            "getcommchannel"
+          ],
+          "en": "Creates a cross-VM communication channel accessible between the main state and Actor states via channel ID.",
+          "zh": "创建用于主 VM 与并行 Actor VM 之间收发数据的通信通道，返回通道 ID 与事件对象。"
+        }
+      ]
+    },
+    {
+      "slug": "filesystem",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Filesystem & Dialogs",
+        "zh": "文件系统与对话框"
+      },
+      "lead": {
+        "en": "Sandboxed `workspace/` file I/O, async file operations, directory watching, and native file pickers.",
+        "zh": "受限于 `workspace/` 目录的文件读写、异步 IO、目录变更监听与系统文件选择框。"
+      },
+      "entries": [
+        {
+          "name": "readfile",
+          "sig": "<string> readfile(<string> path)",
+          "aliases": [
+            "getfilecontents",
+            "readfileasync"
+          ],
+          "en": "Reads and returns the contents of `path`. `readfileasync` performs the read on a worker thread and yields.",
+          "zh": "读取并返回文件 `path` 的内容；`readfileasync` 在后台线程异步读取并让出协程。"
+        },
+        {
+          "name": "writefile",
+          "sig": "<void> writefile(<string> path, <string> content)",
+          "aliases": [
+            "setfilecontents",
+            "writefileasync"
+          ],
+          "en": "Writes `content` to `path`, creating parent folders if needed.",
+          "zh": "将 `content` 写入 `path`（必要时自动创建父目录）。"
+        },
+        {
+          "name": "appendfile",
+          "sig": "<void> appendfile(<string> path, <string> content)",
+          "aliases": [
+            "appendfileasync"
+          ],
+          "en": "Appends `content` to the end of `path`.",
+          "zh": "在文件 `path` 末尾追加内容 `content`。"
+        },
+        {
+          "name": "loadfile",
+          "sig": "<function?, string?> loadfile(<string> path, <string?> chunkname)",
+          "aliases": [
+            "loadfileasync"
+          ],
+          "en": "Compiles the Luau file at `path` and returns the resulting function.",
+          "zh": "读取并编译 `path` 处的脚本文件，返回可调用函数。"
+        },
+        {
+          "name": "listfiles",
+          "sig": "<table<string>> listfiles(<string?> folder)",
+          "aliases": [],
+          "en": "Returns an array of paths inside `folder` (defaults to workspace root).",
+          "zh": "列出 `folder` 目录下的所有子路径（省略时默认列出 `workspace` 根目录）。"
+        },
+        {
+          "name": "isfile / isfolder",
+          "sig": "<boolean> isfile(<string> path)",
+          "aliases": [
+            "isfolder",
+            "makefolder",
+            "delfile",
+            "delfolder",
+            "renamefile",
+            "movefile",
+            "getfilesize",
+            "getfileextension"
+          ],
+          "en": "Checks existence and manages files and directories inside `workspace/`.",
+          "zh": "检查路径类型并对 `workspace/` 内的文件与文件夹执行创建、删除、重命名与大小查询。"
+        },
+        {
+          "name": "DirectoryWatcher.new",
+          "sig": "<DirectoryWatcher> DirectoryWatcher.new(<string?> path)",
+          "aliases": [],
+          "en": "Watches `path` for file changes. Exposes `OnChanged`, `OnCreated`, `OnDeleted`, `OnRenamed` signals and `:Destroy()`.",
+          "zh": "监听指定子目录的文件变动，提供 `OnChanged`、`OnCreated`、`OnDeleted`、`OnRenamed` 事件与 `:Destroy()` 方法。"
+        },
+        {
+          "name": "openfiledialog",
+          "sig": "<FileDialogItem?> openfiledialog(<table?> options)",
+          "aliases": [
+            "openfilesdialog",
+            "openfolderdialog",
+            "savefiledialog"
+          ],
+          "en": "Opens a native Windows file or folder dialog and returns a handle (`:GetName()`, `:Read()`, `:Write(data)`, `:Append(data)`, `:List()`, `:Delete()`).",
+          "zh": "打开原生 Windows 文件/文件夹对话框并返回操作句柄（支持 `:GetName()`、`:Read()`、`:Write(data)`、`:List()`、`:Delete()`）。"
+        },
+        {
+          "name": "saveinstance",
+          "sig": "<void> saveinstance(<Instance | table?> target, <string | table?> options)",
+          "aliases": [],
+          "en": "Serializes the place or a specific `Instance` subtree to `.rbxl` / `.rbxm` in `workspace/`.",
+          "zh": "将当前场景或指定 `Instance` 子树保存为 `.rbxl` / `.rbxm` 文件。"
+        }
+      ]
+    },
+    {
+      "slug": "network",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Network, WebSocket & RakNet",
+        "zh": "HTTP、WebSocket 与 RakNet"
+      },
+      "lead": {
+        "en": "HTTP client requests, WebSocket connections, and low-level RakNet packet hooks.",
+        "zh": "HTTP 客户端请求、WebSocket 长连接及底层 RakNet 网络包拦截接口。"
+      },
+      "entries": [
+        {
+          "name": "request",
+          "sig": "<HttpResponse> request(<HttpRequest> options)",
+          "aliases": [
+            "http_request",
+            "http.request",
+            "syn.request"
+          ],
+          "en": "Sends an asynchronous HTTP request (`Url`, `Method`, `Headers`, `Body`, `Cookies`) and returns `{ Success, StatusCode, StatusMessage, Headers, Body }`.",
+          "zh": "发送异步 HTTP 请求（支持 `Url`、`Method`、`Headers`、`Body`、`Cookies`），返回 `{ Success, StatusCode, StatusMessage, Headers, Body }`。"
+        },
+        {
+          "name": "game:HttpGet",
+          "sig": "<string> game:HttpGet(<string> url, <boolean?> cache)",
+          "aliases": [
+            "httpget",
+            "HttpGetAsync",
+            "httppost",
+            "game:GetObjects",
+            "getobjects"
+          ],
+          "en": "Performs a GET request to `url` and returns the response body.",
+          "zh": "向 `url` 发起异步 GET 请求并返回响应正文字符串。"
+        },
+        {
+          "name": "WebSocket.connect",
+          "sig": "<WebSocketClient> WebSocket.connect(<string> url)",
+          "aliases": [
+            "websocket.connect",
+            "syn.websocket.connect"
+          ],
+          "en": "Opens a `ws://` or `wss://` connection. Exposes `:Send(msg)`, `:Close()`, `OnMessage`, and `OnClose`.",
+          "zh": "建立 `ws://` 或 `wss://` 连接，返回的对象提供 `:Send(msg)`、`:Close()` 方法以及 `OnMessage`、`OnClose` 信号。"
+        },
+        {
+          "name": "raknet.add_send_hook",
+          "sig": "<number> raknet.add_send_hook(<function> callback)",
+          "aliases": [
+            "raknet.remove_send_hook",
+            "raknet.add_receive_hook",
+            "raknet.remove_receive_hook"
+          ],
+          "en": "Registers a callback `fn(packet)` invoked on outgoing or incoming RakNet packets. Each `RakNetPacket` exposes `PacketId`, `Data`, `Size`, `:SetData(bytes)`, and `:Block()`.",
+          "zh": "注册收发包回调 `fn(packet)`，回调中的 `RakNetPacket` 提供 `PacketId`、`Data`、`Size` 属性及 `:SetData(bytes)`、`:Block()` 方法。",
+          "example": "if raknet.is_enabled() then\n    local id = raknet.add_send_hook(function(pkt)\n        print(pkt.PacketId, pkt.Size)\n    end)\n    task.delay(5, function() raknet.remove_send_hook(id) end)\nend"
+        },
+        {
+          "name": "raknet.send",
+          "sig": "<void> raknet.send(<number | string> packet, <string?> payload)",
+          "aliases": [
+            "raknet.receive",
+            "raknet.block_packet",
+            "raknet.unblock_packet",
+            "raknet.clear_blocks",
+            "raknet.get_packet_name",
+            "raknet.is_enabled"
+          ],
+          "en": "Sends or locally injects raw RakNet packets and manages packet ID filters.",
+          "zh": "发送或本地注入原始 RakNet 数据包，以及按 Packet ID 屏蔽或解除屏蔽指定包类型。"
+        }
+      ]
+    },
+    {
+      "slug": "crypt",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Cryptography & Compression",
+        "zh": "加密、编码与压缩"
+      },
+      "lead": {
+        "en": "AES encryption, cryptographic hashing, HMAC, key derivation, Base64, LZ4, and Zstandard.",
+        "zh": "对称加解密、哈希摘要、HMAC、密钥派生、Base64 编码及 LZ4 / Zstandard 压缩。"
+      },
+      "entries": [
+        {
+          "name": "crypt.encrypt",
+          "sig": "<string, string> crypt.encrypt(<string> data, <string> key, <string?> iv, <string?> mode)",
+          "aliases": [
+            "syn.crypt.encrypt"
+          ],
+          "en": "Encrypts `data` using AES (`CBC`, `ECB`, `CTR`, `GCM`, `CFB`, `CFB8`, `OFB`). Returns Base64-encoded ciphertext and IV.",
+          "zh": "使用 AES（支持 `CBC`、`ECB`、`CTR`、`GCM`、`CFB`、`CFB8`、`OFB`）加密 `data`，返回 Base64 密文与 IV。"
+        },
+        {
+          "name": "crypt.decrypt",
+          "sig": "<string> crypt.decrypt(<string> ciphertext, <string> key, <string?> iv, <string?> mode)",
+          "aliases": [
+            "syn.crypt.decrypt"
+          ],
+          "en": "Decrypts Base64 `ciphertext` encrypted by `crypt.encrypt`.",
+          "zh": "解密由 `crypt.encrypt` 生成的 Base64 密文。"
+        },
+        {
+          "name": "crypt.hash",
+          "sig": "<string> crypt.hash(<string> data, <string?> algorithm)",
+          "aliases": [
+            "crypt.digest",
+            "crypt.hmac",
+            "crypt.derive",
+            "crypt.derivekey"
+          ],
+          "en": "Computes the hex digest of `data` (`sha1`, `sha256`, `sha384`, `sha512`, `sha3-224`, `sha3-256`, `sha3-384`, `sha3-512`, `md5`).",
+          "zh": "计算 `data` 的十六进制哈希摘要（支持 `sha1`、`sha256`、`sha384`、`sha512`、`sha3-*`、`md5`）。"
+        },
+        {
+          "name": "crypt.generatekey",
+          "sig": "<string> crypt.generatekey(<number?> size)",
+          "aliases": [
+            "crypt.generatebytes",
+            "crypt.random",
+            "randomstring"
+          ],
+          "en": "Generates cryptographically random bytes (default 32 bytes, Base64-encoded).",
+          "zh": "生成加密安全的随机密钥或指定长度的随机字节序列。"
+        },
+        {
+          "name": "base64encode",
+          "sig": "<string> base64encode(<string> data)",
+          "aliases": [
+            "base64_encode",
+            "crypt.base64encode",
+            "base64.encode",
+            "base64decode",
+            "base64_decode",
+            "crypt.base64decode",
+            "crypt.hex.encode",
+            "crypt.hex.decode"
+          ],
+          "en": "Encodes or decodes Base64 and hexadecimal strings.",
+          "zh": "对二进制字符串进行 Base64 或十六进制编码与解码。"
+        },
+        {
+          "name": "lz4compress",
+          "sig": "<string> lz4compress(<string> data)",
+          "aliases": [
+            "lz4_compress",
+            "lz4decompress",
+            "lz4_decompress"
+          ],
+          "en": "Compresses or decompresses `data` using LZ4.",
+          "zh": "使用 LZ4 算法压缩或解压数据。"
+        },
+        {
+          "name": "zstdcompress",
+          "sig": "<string> zstdcompress(<string> data, <number?> level)",
+          "aliases": [
+            "zstd_compress",
+            "zstddecompress",
+            "zstd_decompress"
+          ],
+          "en": "Compresses or decompresses `data` using RFC 8878 Zstandard.",
+          "zh": "使用标准 Zstandard（RFC 8878）算法压缩或解压数据。"
+        }
+      ]
+    },
+    {
+      "slug": "drawing",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Drawing",
+        "zh": "Drawing 渲染库"
+      },
+      "lead": {
+        "en": "Retained `Drawing.new` objects and immediate-mode `DrawingImmediate` primitives rendered via D3D11.",
+        "zh": "基于 D3D11 渲染的 `Drawing.new` 保留对象与 `DrawingImmediate` 每帧绘制接口。"
+      },
+      "entries": [
+        {
+          "name": "Drawing.new",
+          "sig": "<DrawingObject> Drawing.new(<string> type)",
+          "aliases": [
+            "Drawing.Fonts",
+            "cleardrawcache",
+            "isrenderobj",
+            "getrenderproperty",
+            "setrenderproperty"
+          ],
+          "en": "Creates a render object (`Line`, `Text`, `Image`, `Circle`, `Square`, `Quad`, `Triangle`). Call `:Remove()` or `:Destroy()` to dispose.",
+          "zh": "创建指定类型的绘制对象（`Line`、`Text`、`Image`、`Circle`、`Square`、`Quad`、`Triangle`），通过 `:Remove()` 或 `:Destroy()` 销毁。"
+        },
+        {
+          "name": "DrawingImmediate.GetPaint",
+          "sig": "<Signal> DrawingImmediate.GetPaint(<number?> zIndex)",
+          "aliases": [
+            "DrawingImmediate.Line",
+            "DrawingImmediate.Circle",
+            "DrawingImmediate.FilledCircle",
+            "DrawingImmediate.Rectangle",
+            "DrawingImmediate.FilledRectangle",
+            "DrawingImmediate.Triangle",
+            "DrawingImmediate.Quad",
+            "DrawingImmediate.Text",
+            "DrawingImmediate.OutlinedText"
+          ],
+          "en": "Returns a per-frame paint signal invoked during D3D11 Present for stateless immediate-mode rendering.",
+          "zh": "返回每帧渲染时触发的绘制信号，可在回调中直接调用 `Line`、`FilledRectangle`、`OutlinedText` 等立即绘制函数。",
+          "example": "local conn = DrawingImmediate.GetPaint(0):Connect(function()\n    DrawingImmediate.OutlinedText(Vector2.new(24, 24), DrawingImmediate.Fonts.Plex, 15, Color3.new(1, 1, 1), 1, \"Hasl\", false, Color3.new(0, 0, 0), 1)\nend)"
+        }
+      ]
+    },
+    {
+      "slug": "miscellaneous",
+      "group": "Environment",
+      "group_zh": "执行环境",
+      "title": {
+        "en": "Input, Console & Misc",
+        "zh": "输入、控制台与杂项"
+      },
+      "lead": {
+        "en": "Keyboard/mouse input simulation, external debug console, regex, FastFlags, UI protection, and compatibility layers.",
+        "zh": "键鼠模拟、独立调试控制台、正则表达式、FastFlag 读写、GUI 保护与兼容层。"
+      },
+      "entries": [
+        {
+          "name": "mouse1click",
+          "sig": "<void> mouse1click()",
+          "aliases": [
+            "mouse1press",
+            "mouse1release",
+            "mouse2click",
+            "mouse2press",
+            "mouse2release",
+            "mousemoveabs",
+            "mousemoverel",
+            "mousescroll"
+          ],
+          "en": "Simulates mouse clicks, movement, and wheel scrolling when the Roblox window is active.",
+          "zh": "模拟鼠标左/右键点击、绝对/相对移动及滚轮滚动。"
+        },
+        {
+          "name": "keypress",
+          "sig": "<void> keypress(<number | string | Enum.KeyCode> key)",
+          "aliases": [
+            "keydown",
+            "keyrelease",
+            "keyup",
+            "keyclick",
+            "keytap"
+          ],
+          "en": "Simulates key presses and releases using virtual-key codes, key names, or `Enum.KeyCode`.",
+          "zh": "支持通过虚拟键码、键名字符串或 `Enum.KeyCode` 模拟键盘按下、抬起与点击。"
+        },
+        {
+          "name": "rconsoleprint",
+          "sig": "<void> rconsoleprint(<string> text)",
+          "aliases": [
+            "rconsolecreate",
+            "rconsoledestroy",
+            "rconsoleclear",
+            "rconsoleinfo",
+            "rconsolewarn",
+            "rconsoleerr",
+            "rconsoleinput",
+            "rconsolesettitle",
+            "printconsole"
+          ],
+          "en": "Creates and writes formatted text to an external console window.",
+          "zh": "创建外部控制台窗口并输出文本或读取用户输入。"
+        },
+        {
+          "name": "MessageBox.new",
+          "sig": "<Dialog> MessageBox.new(<table> options)",
+          "aliases": [
+            "messagebox",
+            "MessageBox.Icons"
+          ],
+          "en": "Creates a native Windows task dialog (`Title`, `Text`, `Buttons`, `Icon`, `Yield`) and returns the clicked button via `:Show()`.",
+          "zh": "创建原生 Windows 对话框（支持自定义按钮组、图标与协程等待），调用 `:Show()` 返回所选按钮。"
+        },
+        {
+          "name": "Regex.new",
+          "sig": "<Regex> Regex.new(<string> pattern)",
+          "aliases": [
+            "Regex.Escape"
+          ],
+          "en": "Compiles an ECMAScript regular expression supporting `:Match(str)`, `:Matches(str)`, and `:Replace(str, repl)`.",
+          "zh": "编译正则表达式对象，支持 `:Match(str)`、`:Matches(str)` 与 `:Replace(str, repl)`。"
+        },
+        {
+          "name": "getfflag / setfflag",
+          "sig": "<any> getfflag(<string> name)",
+          "aliases": [
+            "getfastflag",
+            "setfflag",
+            "setfastflag",
+            "getfflagtype"
+          ],
+          "en": "Reads or modifies a Roblox engine FastFlag in memory.",
+          "zh": "读取或修改进程内存中的引擎 FastFlag 值。"
+        },
+        {
+          "name": "protect_gui",
+          "sig": "<void> protect_gui(<Instance> instance)",
+          "aliases": [
+            "syn.protect_gui",
+            "unprotect_gui",
+            "is_protected_gui",
+            "protectinstance",
+            "unprotectinstance",
+            "issecuredinstance",
+            "createsecurefolder"
+          ],
+          "en": "Hides `instance` and its descendants from game script hierarchy queries (`GetChildren`, `GetDescendants`, `FindFirstChild`, indexing).",
+          "zh": "对游戏脚本隐藏 `instance` 及其子对象（过滤 `GetChildren`、`GetDescendants`、`FindFirstChild` 与名称索引）。"
+        },
+        {
+          "name": "setclipboard / setfpscap",
+          "sig": "<void> setclipboard(<string> text)",
+          "aliases": [
+            "toclipboard",
+            "getclipboard",
+            "setfpscap",
+            "getfpscap",
+            "isrbxactive",
+            "gethwid",
+            "getrendersteppedlist",
+            "bit"
+          ],
+          "en": "Clipboard access, framerate cap control, window focus check, hardware ID, RenderStep list, and the 32-bit `bit.*` library.",
+          "zh": "系统剪贴板读写、帧率上限控制、窗口焦点检测、硬件标识、RenderStep 查询及 32 位 `bit.*` 位运算库。"
+        }
+      ]
+    },
+    {
+      "slug": "hasl-sandbox",
+      "group": "Hasl Libraries",
+      "group_zh": "Hasl 库",
+      "title": {
+        "en": "hasl_sandbox",
+        "zh": "hasl_sandbox"
+      },
+      "lead": {
+        "en": "Tracks threads, connections, hooks, instances, and property changes per script, with optional 8-bit permission enforcement and full state rollback.",
+        "zh": "按脚本 ID 记录线程、信号连接、Hook、创建实例与属性修改，支持 8 位权限控制、暂停恢复与状态还原。"
+      },
+      "hasPermCalc": true,
+      "entries": [
+        {
+          "name": "hasl_sandbox.list",
+          "sig": "<table<ScriptEntry>> hasl_sandbox.list()",
+          "aliases": [
+            "hasl_sandbox.current_id",
+            "hasl_sandbox.clear_finished"
+          ],
+          "en": "Returns tracked script sessions (`id`, `name`, `state`, `perms`, `is_strict`, `threads`, `connections`, `hooks`, `instances`, `props`, `blocked_count`).",
+          "zh": "返回已记录的脚本列表（含 `id`、`name`、`state`、`perms`、资源计数及拦截次数）。"
+        },
+        {
+          "name": "hasl_sandbox.stop_and_rollback",
+          "sig": "<RollbackStats> hasl_sandbox.stop_and_rollback(<number> scriptId)",
+          "aliases": [
+            "hasl_sandbox.force_kill"
+          ],
+          "en": "Stops `scriptId` and reverts its threads, connections, hooks, modified properties, globals, and created instances in reverse order.",
+          "zh": "终止 `scriptId` 并按逆序清理其创建的线程、连接、Hook、实例及修改过的属性与全局变量。",
+          "example": "local stats = hasl_sandbox.stop_and_rollback(3)\nprint(stats.threads, stats.connections, stats.hooks, stats.instances)"
+        },
+        {
+          "name": "hasl_sandbox.pause / resume",
+          "sig": "<boolean> hasl_sandbox.pause(<number> scriptId)",
+          "aliases": [
+            "hasl_sandbox.resume"
+          ],
+          "en": "Suspends or resumes threads and signal callbacks owned by `scriptId`.",
+          "zh": "暂停或恢复 `scriptId` 名下的所有线程与信号回调。"
+        },
+        {
+          "name": "hasl_sandbox.set_strict_mode",
+          "sig": "<void> hasl_sandbox.set_strict_mode(<boolean> enabled)",
+          "aliases": [
+            "hasl_sandbox.is_strict_mode"
+          ],
+          "en": "Enables or disables isolated global tables (`_G` / `getgenv()`) and permission bitmask checks for newly executed scripts.",
+          "zh": "为后续执行的脚本开启或关闭隔离全局表及权限掩码检查。"
+        },
+        {
+          "name": "hasl_sandbox.set_permissions",
+          "sig": "<boolean> hasl_sandbox.set_permissions(<number> scriptId, <number> mask)",
+          "aliases": [
+            "hasl_sandbox.get_permissions",
+            "hasl_sandbox.set_default_perms",
+            "hasl_sandbox.get_default_perms"
+          ],
+          "en": "Reads or updates the 8-bit permission bitmask for a running script or default policy.",
+          "zh": "读取或更新指定脚本（或全局默认）的 8 位权限掩码。"
+        },
+        {
+          "name": "hasl_sandbox.blocked_events",
+          "sig": "<table<BlockedEvent>> hasl_sandbox.blocked_events(<number?> scriptId)",
+          "aliases": [
+            "hasl_sandbox.unlock_live",
+            "hasl_sandbox.promote_to_live"
+          ],
+          "en": "Returns permission calls blocked under strict mode (`id`, `perm`, `perm_name`, `detail`). `unlock_live(sid)` grants `255` (`PermAll`) to a running script.",
+          "zh": "返回严格模式下被拒绝的操作记录；`unlock_live(sid)` 可将运行中脚本的权限直接提升为 `255`。"
+        }
+      ]
+    },
+    {
+      "slug": "hasl-debug",
+      "group": "Hasl Libraries",
+      "group_zh": "Hasl 库",
+      "title": {
+        "en": "hasl_debug",
+        "zh": "hasl_debug"
+      },
+      "lead": {
+        "en": "Source-level breakpoint debugger (`F5` Continue, `F10` Step Over, `F11` Step Into, `Shift+F11` Step Out) and live breakpoint hooks for Roblox scripts.",
+        "zh": "支持自写脚本单步断点调试（快捷键 `F5` / `F10` / `F11` / `Shift+F11`）及游戏脚本闭包断点挂接。"
+      },
+      "entries": [
+        {
+          "name": "hasl_debug.set_bp",
+          "sig": "<number> hasl_debug.set_bp(<string | Instance> target, <number> line, <string?> expr, <boolean?> isLogpoint)",
+          "aliases": [
+            "hasl_debug.clear_bps",
+            "hasl_debug.list_bps",
+            "hasl_debug.mute_bps",
+            "hasl_debug.break_on_error"
+          ],
+          "en": "Adds a line breakpoint, conditional breakpoint (`expr`), or non-pausing `{var}` interpolated logpoint (`isLogpoint = true`).",
+          "zh": "在目标 chunk 的 `line` 行设置普通断点、条件断点（传入条件表达式 `expr`）或 `{var}` 插值日志断点（`isLogpoint = true`）。"
+        },
+        {
+          "name": "hasl_debug.run",
+          "sig": "<boolean, string?> hasl_debug.run(<string> source, <string?> chunkname)",
+          "aliases": [],
+          "en": "Compiles `source` with line-hook instrumentation and executes it under the debugger.",
+          "zh": "以带行号调试钩子的方式编译并运行 `source`。",
+          "example": "hasl_debug.set_bp(\"@test\", 3, \"i == 2\")\nhasl_debug.run(\"for i = 1, 4 do\\n  local x = i * 2\\n  print(x)\\nend\", \"@test\")"
+        },
+        {
+          "name": "hasl_debug.state",
+          "sig": "<DebuggerState> hasl_debug.state()",
+          "aliases": [
+            "hasl_debug.continue",
+            "hasl_debug.step_over",
+            "hasl_debug.step_into",
+            "hasl_debug.step_out",
+            "hasl_debug.pause",
+            "hasl_debug.stop"
+          ],
+          "en": "Returns current pause status, active line, call frames, locals, and upvalues, paired with stepping controls.",
+          "zh": "返回当前暂停状态、行号、调用栈帧、局部变量与 Upvalue，配合 `continue` / `step_over` / `step_into` / `step_out` 控制执行。"
+        },
+        {
+          "name": "hasl_debug.repl",
+          "sig": "<boolean, string> hasl_debug.repl(<string> expression, <number?> frame)",
+          "aliases": [
+            "hasl_debug.select_frame",
+            "hasl_debug.set_local",
+            "hasl_debug.set_upvalue"
+          ],
+          "en": "Evaluates `expression` or modifies local/upvalue slots within the paused stack frame.",
+          "zh": "在当前暂停栈帧的作用域内求值表达式，或通过 `set_local` / `set_upvalue` 修改变量值。"
+        },
+        {
+          "name": "hasl_debug.attach_game_script",
+          "sig": "<number, number, string> hasl_debug.attach_game_script(<Instance | string> script, <number> line, <string?> expr, <boolean?> isLogpoint)",
+          "aliases": [
+            "hasl_debug.game_scripts",
+            "hasl_debug.sync_game_bps",
+            "hasl_debug.detach_game_bps"
+          ],
+          "en": "Hooks live closures belonging to a Roblox `LocalScript` or `ModuleScript`. Paused REPL exposes `arg1..argN`, `args`, named parameters, and `_U` upvalues.",
+          "zh": "为正在运行的 Roblox `LocalScript` 或 `ModuleScript` 闭包挂载断点或日志点；命中时可在 REPL 中直接读取 `arg1..argN`、`args`、形参名与 `_U`。"
+        }
+      ]
+    },
+    {
+      "slug": "hasl-devtools",
+      "group": "Hasl Libraries",
+      "group_zh": "Hasl 库",
+      "title": {
+        "en": "DevTools Libraries",
+        "zh": "诊断与分析库"
+      },
+      "lead": {
+        "en": "Lua interfaces for Hasl's watch expressions, profiler, state snapshots, hook ledger, CDN router, GC scanner, 3D probe, and script dumper.",
+        "zh": "变量监视与写入断点、调用链性能采样、状态快照对比、Hook 账本、GitHub CDN 路由、GC 扫描、3D 射线探针与批量脚本导出的 Lua 接口。"
+      },
+      "entries": [
+        {
+          "name": "hasl_watch.set_bp",
+          "sig": "<number?, string?> hasl_watch.set_bp(<string> targetExpr, <string?> keyFilter, <boolean?> pauseOnHit)",
+          "aliases": [
+            "hasl_watch.add",
+            "hasl_watch.list",
+            "hasl_watch.edit",
+            "hasl_watch.clear",
+            "hasl_watch.hits",
+            "hasl_watch.clear_bps"
+          ],
+          "en": "Installs a `__newindex` write breakpoint on a table or `Instance` and records `{ target, key, old, new, stack }` in `hasl_watch.hits()`.",
+          "zh": "在目标表或实例上设置 `__newindex` 写入断点，通过 `hasl_watch.hits()` 读取变更前后的值与触发调用栈。"
+        },
+        {
+          "name": "hasl_profiler.start",
+          "sig": "<void> hasl_profiler.start(<number?> durationMs)",
+          "aliases": [
+            "hasl_profiler.stop",
+            "hasl_profiler.clear",
+            "hasl_profiler.status",
+            "hasl_profiler.events",
+            "hasl_profiler.hotspots",
+            "hasl_profiler.script_perf"
+          ],
+          "en": "Records microsecond execution times for Remote calls, Signals, and RenderSteps, and reports per-script frame budgets and leak counts.",
+          "zh": "录制指定时长内的 Remote、Signal 与 RenderStep 调用耗时，通过 `hotspots()` 与 `script_perf()` 查看耗时排行及连接/线程数量。"
+        },
+        {
+          "name": "hasl_snapshot.capture",
+          "sig": "<number, number> hasl_snapshot.capture(<Instance | table | string> target, <string?> label)",
+          "aliases": [
+            "hasl_snapshot.diff",
+            "hasl_snapshot.revert",
+            "hasl_snapshot.list",
+            "hasl_snapshot.clear"
+          ],
+          "en": "Captures all properties or table keys of `target`, computes diffs between two snapshots via `diff(a, b)`, and reverts individual keys via `revert(id, key)`.",
+          "zh": "记录实例属性或表键值快照，使用 `diff(a, b)` 对比两次快照差异，并用 `revert(id, key)` 还原单个字段。"
+        },
+        {
+          "name": "hasl_hooks.list",
+          "sig": "<table<HookEntry>> hasl_hooks.list(<number?> scriptId)",
+          "aliases": [
+            "hasl_hooks.restore",
+            "hasl_hooks.restore_script",
+            "hasl_hooks.restore_all",
+            "hasl_hooks.count",
+            "hasl_hooks.session_epoch",
+            "hasl_hooks.blocked_calls"
+          ],
+          "en": "Lists active function, metamethod, signal, proto, and OTH hooks, and restores individual hooks or an entire script's hooks in LIFO order.",
+          "zh": "列出当前活跃的各类 Hook 记录，支持按单条 ID 或按脚本逆序恢复。"
+        },
+        {
+          "name": "hasl_http.set_cdn_mode",
+          "sig": "<void> hasl_http.set_cdn_mode(<string> mode)",
+          "aliases": [
+            "hasl_http.get_cdn_mode",
+            "hasl_http.set_custom_mirror",
+            "hasl_http.get_custom_mirror",
+            "hasl_http.reset_cdn_health"
+          ],
+          "en": "Sets GitHub Raw/Release mirror routing (`\"auto\"`, `\"mirror_first\"`, `\"fallback_only\"`, or `\"direct\"`).",
+          "zh": "设置 GitHub 请求的镜像回退模式（`\"auto\"`、`\"mirror_first\"`、`\"fallback_only\"` 或 `\"direct\"`）。"
+        },
+        {
+          "name": "hasl_gc.scan",
+          "sig": "<table<any>, string> hasl_gc.scan(<table> filter)",
+          "aliases": [],
+          "en": "Scans live GC `closures` or `tables` in C++ by `name`, `constant`, `upvalue`, `key`, `value`, and `limit`.",
+          "zh": "按 `name`、`constant`、`upvalue`、`key`、`value` 与 `limit` 条件扫描内存中的闭包或表。"
+        },
+        {
+          "name": "hasl_probe.enable",
+          "sig": "<boolean> hasl_probe.enable(<boolean?> enabled)",
+          "aliases": [
+            "hasl_probe.freeze",
+            "hasl_probe.status"
+          ],
+          "en": "Toggles the mouse 3D raycast inspector and returns `{ path, class_name, distance, cframe, vec3 }` via `status()`.",
+          "zh": "开启或关闭鼠标 3D 射线拾取，通过 `status()` 读取当前指向实例的路径、类名、距离与坐标。"
+        },
+        {
+          "name": "hasl_dumper.start",
+          "sig": "<boolean, string?> hasl_dumper.start(<number?> placeId)",
+          "aliases": [
+            "hasl_dumper.cancel",
+            "hasl_dumper.status"
+          ],
+          "en": "Decompiles and writes all game `LocalScript` and `ModuleScript` instances to disk on background threads.",
+          "zh": "在后台线程批量反编译并按层级目录保存当前场景中的所有 `LocalScript` 与 `ModuleScript`。"
+        }
+      ]
     }
-  },
-
-  permissions: [
-    { bit: 1, hex: "0x01", name: "ReadScene", zh: "读取场景实例与属性", en: "Read scene instances & properties" },
-    { bit: 2, hex: "0x02", name: "WriteScene", zh: "修改场景属性、写入隐藏属性", en: "Modify scene & hidden properties" },
-    { bit: 4, hex: "0x04", name: "CreateInstances", zh: "调用 Instance.new 创建实例", en: "Create instances via Instance.new" },
-    { bit: 8, hex: "0x08", name: "CallRemotes", zh: "调用 RemoteEvent / RemoteFunction", en: "Invoke RemoteEvent / RemoteFunction" },
-    { bit: 16, hex: "0x10", name: "NetworkHttp", zh: "发起 request / HttpGet / WebSocket", en: "Send HTTP / WebSocket requests" },
-    { bit: 32, hex: "0x20", name: "Filesystem", zh: "读写或删除工作区文件", en: "Read, write, or delete workspace files" },
-    { bit: 64, hex: "0x40", name: "Hooks", zh: "挂载 hookfunction / hookmetamethod / hooksignal / hookproto", en: "Install function / metamethod / signal / proto hooks" },
-    { bit: 128, hex: "0x80", name: "WriteGlobals", zh: "向真实 _G / getgenv() 写入全局键", en: "Write directly to real _G / getgenv()" }
   ],
-
-  uniqueLibs: [
+  "permissions": [
     {
-      id: "hasl-sandbox",
-      name: "hasl_sandbox",
-      tag: { zh: "16 方法 · 隔离与回滚", en: "16 Methods · Sandbox & Rollback" },
-      summary: {
-        zh: "运行时脚本沙箱、8 位细粒度权限门禁、暂停/恢复、越权审计、原地实景提权与原子级资源回滚。",
-        en: "Runtime script sandbox with 8-bit permission gates, pause/resume, blocked-call audit logs, live permission unlock, and atomic LIFO resource rollback."
-      },
-      methods: [
-        { sig: "hasl_sandbox.list() -> {ScriptInfo}", zh: "列出所有已登记脚本，返回 id / name / state / perms / is_strict / threads / connections / hooks / instances / props / blocked_count", en: "List all tracked scripts with id, name, state, perms, is_strict, threads, connections, hooks, instances, props, blocked_count" },
-        { sig: "hasl_sandbox.current_id() -> number", zh: "获取当前运行脚本的唯一 scriptId", en: "Return the unique scriptId of the calling script" },
-        { sig: "hasl_sandbox.pause(sid: number) -> boolean", zh: "暂停指定脚本的所有追踪线程与信号回调", en: "Pause all tracked threads and signal callbacks owned by sid" },
-        { sig: "hasl_sandbox.resume(sid: number) -> boolean", zh: "恢复被暂停的脚本", en: "Resume a paused script" },
-        { sig: "hasl_sandbox.stop_and_rollback(sid: number) -> table", zh: "终止脚本并按 LIFO 逆序原子回滚线程、连接、Hook、属性、全局与实例，返回 {found, threads, connections, hooks, props, globals, instances}", en: "Terminate script and atomically revert threads, connections, hooks, properties, globals, and instances in LIFO order; returns cleanup counts" },
-        { sig: "hasl_sandbox.force_kill(sid: number) -> boolean", zh: "强制终止卡死或死循环脚本的线程", en: "Force-terminate hung or infinite-loop script threads" },
-        { sig: "hasl_sandbox.clear_finished() -> number", zh: "清理列表中已终止的历史记录", en: "Prune terminated script entries from the registry" },
-        { sig: "hasl_sandbox.set_strict_mode(enabled: boolean)", zh: "开启/关闭全局严格沙箱模式（Shadow Globals + 8 位权限强制门禁）", en: "Enable or disable global Strict Sandbox mode (Shadow Globals + 8-bit permission gate)" },
-        { sig: "hasl_sandbox.is_strict_mode() -> boolean", zh: "查询当前是否处于严格沙箱模式", en: "Check whether Strict Sandbox mode is active" },
-        { sig: "hasl_sandbox.get_permissions(sid: number) -> number", zh: "获取指定脚本当前 8 位权限掩码", en: "Get the active 8-bit permission bitmask of a script" },
-        { sig: "hasl_sandbox.set_permissions(sid: number, mask: number) -> boolean", zh: "动态修改运行中脚本的权限掩码", en: "Dynamically update a running script's permission bitmask" },
-        { sig: "hasl_sandbox.get_default_perms() -> number", zh: "获取新脚本默认权限掩码（安全默认 PermSafeDefault = 5）", en: "Get default permission mask for newly started scripts (default PermSafeDefault = 5)" },
-        { sig: "hasl_sandbox.set_default_perms(mask: number)", zh: "设置新脚本默认权限掩码", en: "Set default permission bitmask for newly started scripts" },
-        { sig: "hasl_sandbox.blocked_events(sid?: number) -> {BlockedEvent}", zh: "获取越权拦截审计日志：{id, perm, perm_name, detail}", en: "Retrieve blocked permission audit records: {id, perm, perm_name, detail}" },
-        { sig: "hasl_sandbox.unlock_live(sid: number) -> boolean", zh: "原地将受限脚本解锁为 PermAll (255)，无需重启", en: "Upgrade a sandboxed script to PermAll (255) live in place without restarting" },
-        { sig: "hasl_sandbox.promote_to_live(sid: number) -> boolean", zh: "回滚沙箱试用实例并在无限制真实环境中重跑该脚本", en: "Roll back sandbox trial artifacts and re-run the script unlocked on the live scene" }
-      ]
+      "bit": 1,
+      "hex": "0x01",
+      "name": "ReadScene",
+      "en": "Read instances and properties",
+      "zh": "读取场景实例与属性"
     },
     {
-      id: "hasl-debug",
-      name: "hasl_debug",
-      tag: { zh: "21 方法 · 双模断点调试器", en: "21 Methods · Dual-Mode Debugger" },
-      summary: {
-        zh: "同时支持执行器脚本源码级单步调试（行/条件/日志断点、异常中断、热改变量、暂停态 REPL）与游戏内真实 LocalScript/ModuleScript 活体断点调试。",
-        en: "Source-level step debugger for executor scripts (line/conditional/logpoints, break-on-error, live local/upvalue edit, paused REPL) plus live breakpoint hooks on running Roblox LocalScripts & ModuleScripts."
-      },
-      methods: [
-        { sig: "hasl_debug.set_bp(chunkOrInst, line, condOrLogMsg?, isLogpoint?, funcHint?) -> bpId", zh: "设置行断点、条件断点或 {expr} 插值日志点（不暂停执行）", en: "Set a line breakpoint, conditional breakpoint, or non-pausing {expr} interpolated logpoint" },
-        { sig: "hasl_debug.clear_bps(chunk?)", zh: "清除指定 chunk 或全部断点", en: "Clear breakpoints for a specific chunk or all chunks" },
-        { sig: "hasl_debug.list_bps(chunk?) -> {BpInfo}", zh: "列出断点列表及命中次数", en: "List registered breakpoints and their hit counts" },
-        { sig: "hasl_debug.mute_bps(muted?: boolean) -> boolean", zh: "全局静音或恢复全部断点", en: "Globally mute or unmute all breakpoints" },
-        { sig: "hasl_debug.break_on_error(enabled?: boolean) -> boolean", zh: "开启/关闭未捕获异常自动中断冻结现场", en: "Toggle automatic pause on uncaught runtime errors" },
-        { sig: "hasl_debug.run(source: string, chunkName?) -> (boolean, string?)", zh: "以行级陷阱模式编译并调试运行 Luau 源码", en: "Compile source with line traps and run under the debugger" },
-        { sig: "hasl_debug.state() -> table", zh: "返回当前暂停状态：{paused, is_exception, is_game, script_id, chunk, line, reason, message, frame, frames, locals, upvalues}", en: "Return full debugger state: {paused, is_exception, is_game, script_id, chunk, line, reason, message, frame, frames, locals, upvalues}" },
-        { sig: "hasl_debug.continue() / step_over() / step_into() / step_out()", zh: "继续、单步跳过、单步步入、跳出当前函数（对应 F5 / F10 / F11 / Shift+F11）", en: "Continue, Step Over, Step Into, Step Out (maps to F5 / F10 / F11 / Shift+F11)" },
-        { sig: "hasl_debug.pause() / stop()", zh: "立即在下一行暂停 / 终止当前调试会话", en: "Request immediate pause on next line / terminate active debug session" },
-        { sig: "hasl_debug.select_frame(level: number) -> boolean", zh: "切换当前检视的调用栈帧层级", en: "Select active stack frame for locals, upvalues, and REPL evaluation" },
-        { sig: "hasl_debug.set_local(slot, valueExpr, frame?) -> (boolean, string?)", zh: "热修改当前暂停栈帧的局部变量", en: "Hot-edit a local variable slot while paused" },
-        { sig: "hasl_debug.set_upvalue(slot, valueExpr, frame?) -> (boolean, string?)", zh: "热修改当前暂停栈帧的 Upvalue", en: "Hot-edit an upvalue slot while paused" },
-        { sig: "hasl_debug.repl(expr: string, frame?) -> (boolean, string)", zh: "在暂停态上下文中直接求值/读写局部变量与环境", en: "Evaluate any Luau expression in the paused frame context" },
-        { sig: "hasl_debug.game_scripts() -> {GameScriptInfo}", zh: "【游戏活体模式】扫描 GC 中所有游戏脚本原型与函数行范围", en: "[In-Game Mode] Scan live LocalScript/ModuleScript protos, closures, and function line ranges" },
-        { sig: "hasl_debug.attach_game_script(instOrPath, line, condOrLog?, isLog?, funcHint?) -> (bpId, count, summary)", zh: "【游戏活体模式】对游戏真实脚本挂钩断点；暂停态直接暴露 arg1..argN、args、命名形参与 _U", en: "[In-Game Mode] Attach breakpoint/logpoint to live game script closures; exposes arg1..argN, args, named params, and _U upvalues" },
-        { sig: "hasl_debug.sync_game_bps() -> hookedCount", zh: "同步挂钩新加载或延迟实例化的游戏脚本闭包", en: "Sync and hook newly instantiated game script closures" },
-        { sig: "hasl_debug.detach_game_bps()", zh: "完全卸载所有游戏脚本调试 Hook 并零残留恢复原闭包", en: "Cleanly detach all in-game script debug hooks and restore originals" }
-      ]
+      "bit": 2,
+      "hex": "0x02",
+      "name": "WriteScene",
+      "en": "Write instance properties",
+      "zh": "修改场景实例属性"
     },
     {
-      id: "hasl-watch",
-      name: "hasl_watch",
-      tag: { zh: "7 方法 · 监视树与数据断点", en: "7 Methods · Watch & Data BPs" },
-      summary: {
-        zh: "实时表达式监视树与基于 __newindex 的表/实例写入断点，精准抓出修改字段的调用栈。",
-        en: "Live expression watch tree and __newindex data write breakpoints on tables or Instances with call-stack capture."
-      },
-      methods: [
-        { sig: "hasl_watch.add(expr: string) -> watchId", zh: "添加实时求值监视表达式", en: "Add a live watch expression" },
-        { sig: "hasl_watch.list() -> {WatchEntry}", zh: "读取全部监视表达式及其展开值", en: "List all watches with evaluated values and types" },
-        { sig: "hasl_watch.edit(watchId, valExpr) -> (boolean, string?)", zh: "运行时改写监视项对应的变量/属性", en: "Modify the target variable/property of a watch entry live" },
-        { sig: "hasl_watch.clear()", zh: "清空监视树", en: "Clear all watch expressions" },
-        { sig: "hasl_watch.set_bp(targetExpr, keyFilter?, pauseScript?) -> (bpId | nil, string?)", zh: "安装 __newindex 数据写入断点（keyFilter 默认 \"*\"；支持命中即暂停）", en: "Install a __newindex write breakpoint (keyFilter defaults to \"*\"; optionally pause script on hit)" },
-        { sig: "hasl_watch.clear_bps()", zh: "移除全部数据写入断点", en: "Remove all data write breakpoints" },
-        { sig: "hasl_watch.hits() -> {HitRecord}", zh: "查询命中历史：{bp_id, target, key, old, new, script_id, stack}", en: "Read data breakpoint hit records: {bp_id, target, key, old, new, script_id, stack}" }
-      ]
+      "bit": 4,
+      "hex": "0x04",
+      "name": "CreateInstances",
+      "en": "Call Instance.new / Clone",
+      "zh": "创建或克隆实例"
     },
     {
-      id: "hasl-profiler",
-      name: "hasl_profiler",
-      tag: { zh: "7 方法 · 调用链与泄漏分析", en: "7 Methods · Profiler & Leak Monitor" },
-      summary: {
-        zh: "Remote / Signal / RenderStep 微秒级调用链采样、热点聚合排行以及单脚本帧预算与连接/线程泄漏检测。",
-        en: "Microsecond call-chain sampling for Remotes, Signals, and RenderSteps with hotspot aggregation and per-script leak detection."
-      },
-      methods: [
-        { sig: "hasl_profiler.start(durationMs?: number)", zh: "启动采样录制（默认 5000 ms）", en: "Start profiler capture window (default 5000 ms)" },
-        { sig: "hasl_profiler.stop()", zh: "提前停止采样", en: "Stop active profiler capture early" },
-        { sig: "hasl_profiler.clear()", zh: "清空采样数据", en: "Clear recorded events and hotspot stats" },
-        { sig: "hasl_profiler.status() -> table", zh: "返回 {active, elapsed_ms, duration_ms, event_count}", en: "Return {active, elapsed_ms, duration_ms, event_count}" },
-        { sig: "hasl_profiler.events(limit?: number) -> {Event}", zh: "返回原始事件明细：{seq, kind, script_id, target, method, duration_us, caller, line}", en: "Return raw call events: {seq, kind, script_id, target, method, duration_us, caller, line}" },
-        { sig: "hasl_profiler.hotspots() -> {Hotspot}", zh: "按总耗时降序返回聚合热点：{kind, script_id, target, calls, total_us, max_us}", en: "Return aggregated hotspots sorted by total microseconds: {kind, script_id, target, calls, total_us, max_us}" },
-        { sig: "hasl_profiler.script_perf(scriptId?: number) -> {PerfInfo}", zh: "返回帧耗时与泄漏指标：{script_id, name, last_frame_ms, avg_frame_ms, peak_frame_ms, over_4ms, live_threads, live_conns, conn_leak, thread_leak}", en: "Return per-script frame timings and connection/thread leak flags" }
-      ]
+      "bit": 8,
+      "hex": "0x08",
+      "name": "CallRemotes",
+      "en": "Fire/Invoke Remote objects",
+      "zh": "调用 RemoteEvent / RemoteFunction"
     },
     {
-      id: "hasl-snapshot",
-      name: "hasl_snapshot",
-      tag: { zh: "5 方法 · 状态快照与 Diff", en: "5 Methods · Snapshot & Revert" },
-      summary: {
-        zh: "对任意 Roblox Instance 或 Luau 表拍摄全字段快照，支持前后 Diff 对比与单项属性精准还原。",
-        en: "Capture full property/field snapshots of any Roblox Instance or Luau table, diff changes, and revert individual fields."
-      },
-      methods: [
-        { sig: "hasl_snapshot.capture(target, label?) -> (snapId, entryCount)", zh: "拍摄目标对象（Instance / table / 表达式）状态快照", en: "Capture state snapshot of an Instance, table, or expression string" },
-        { sig: "hasl_snapshot.diff(beforeId, afterId) -> table", zh: "对比两次快照，返回 diff_count 与每项 {kind, key, before, after, before_type, after_type, can_revert}", en: "Diff two snapshots; returns diff_count and per-key change records with can_revert flag" },
-        { sig: "hasl_snapshot.revert(snapId, key) -> boolean", zh: "将指定字段还原回 snapId 时的原始值", en: "Revert a specific property/key back to its snapId value" },
-        { sig: "hasl_snapshot.list() -> {SnapMeta}", zh: "列出所有已保存快照", en: "List all stored snapshots" },
-        { sig: "hasl_snapshot.clear()", zh: "清空所有快照", en: "Clear all stored snapshots" }
-      ]
+      "bit": 16,
+      "hex": "0x10",
+      "name": "NetworkHttp",
+      "en": "HTTP and WebSocket requests",
+      "zh": "发起 HTTP 与 WebSocket 请求"
     },
     {
-      id: "hasl-hooks",
-      name: "hasl_hooks",
-      tag: { zh: "7 方法 · Hook 统一账本", en: "7 Methods · Hook Ledger" },
-      summary: {
-        zh: "集中管理所有 Function / Metamethod / Signal / Proto / OTH 钩子，支持单条或按脚本 LIFO 逆序安全卸载。",
-        en: "Unified lifecycle ledger tracking all Function, Metamethod, Signal, Proto, and OTH hooks with safe LIFO restoration."
-      },
-      methods: [
-        { sig: "hasl_hooks.list(scriptId?) -> {HookRecord}", zh: "列出活跃 Hook 清单（可按脚本 ID 过滤）", en: "List active hooks, optionally filtered by owner scriptId" },
-        { sig: "hasl_hooks.restore(hookId) -> boolean", zh: "按 ID 卸载单条 Hook", en: "Restore a single hook by hookId" },
-        { sig: "hasl_hooks.restore_script(scriptId) -> number", zh: "按 LIFO 逆序卸载指定脚本安装的全部 Hook", en: "Restore all hooks installed by a script in LIFO order" },
-        { sig: "hasl_hooks.restore_all() -> number", zh: "一键清空并恢复全执行器所有活跃 Hook", en: "Restore every active hook across the executor" },
-        { sig: "hasl_hooks.count(scriptId?) -> number", zh: "统计活跃 Hook 数量", en: "Return active hook count" },
-        { sig: "hasl_hooks.session_epoch() -> number", zh: "返回当前会话纪元号", en: "Return current hook ledger session epoch" },
-        { sig: "hasl_hooks.blocked_calls() -> number", zh: "统计因沙箱权限被拦截的 Hook 安装次数", en: "Return count of hook attempts blocked by sandbox permissions" }
-      ]
+      "bit": 32,
+      "hex": "0x20",
+      "name": "Filesystem",
+      "en": "Workspace file access",
+      "zh": "读写 workspace 文件"
     },
     {
-      id: "hasl-http",
-      name: "hasl_http",
-      tag: { zh: "5 方法 · 多源 CDN 路由", en: "5 Methods · Multi-CDN Routing" },
-      summary: {
-        zh: "内置 GitHub Raw/Release 多源镜像故障转移与健康度评分，解决复杂网络下脚本拉取失败。",
-        en: "Built-in multi-source GitHub Raw/Release CDN failover, mirror routing, and automatic node health scoring."
-      },
-      methods: [
-        { sig: "hasl_http.get_cdn_mode() -> string", zh: "获取当前 CDN 路由模式", en: "Get active GitHub CDN routing mode" },
-        { sig: "hasl_http.set_cdn_mode(mode)", zh: "切换模式：\"auto\" | \"mirror_first\" | \"fallback_only\" | \"direct\"", en: "Switch routing mode: \"auto\" | \"mirror_first\" | \"fallback_only\" | \"direct\"" },
-        { sig: "hasl_http.get_custom_mirror() -> string", zh: "获取自定义反代镜像前缀", en: "Get configured custom mirror prefix URL" },
-        { sig: "hasl_http.set_custom_mirror(url: string)", zh: "设置自定义 GitHub 镜像前缀（空串清除）", en: "Set custom GitHub mirror prefix (pass \"\" to clear)" },
-        { sig: "hasl_http.reset_cdn_health()", zh: "重置所有 CDN 节点的失败计数与冷却状态", en: "Reset failure counts and cooldowns across all CDN mirrors" }
-      ]
+      "bit": 64,
+      "hex": "0x40",
+      "name": "Hooks",
+      "en": "Install function/signal/proto hooks",
+      "zh": "挂载函数、元方法或信号 Hook"
     },
     {
-      id: "hasl-gc",
-      name: "hasl_gc",
-      tag: { zh: "1 方法 · 高速 GC 检索", en: "1 Method · Native GC Scanner" },
-      summary: {
-        zh: "C++ 原生单次遍历 GC 堆并按函数名、常量、Upvalue、表键/值实时过滤，性能远超纯 Lua 遍历。",
-        en: "Single-pass C++ GC heap scanner filtering closures and tables by name, constants, upvalues, keys, or values."
-      },
-      methods: [
-        { sig: "hasl_gc.scan({mode, name?, constant?, upvalue?, key?, value?, limit?}) -> (items, status)", zh: "mode 为 \"closures\" 或 \"tables\"，返回命中的闭包或表摘要列表", en: "Scan live GC \"closures\" or \"tables\" with multi-field filters" }
-      ]
-    },
-    {
-      id: "hasl-probe",
-      name: "hasl_probe",
-      tag: { zh: "3 方法 · 3D 空间射线探针", en: "3 Methods · 3D Spatial Probe" },
-      summary: {
-        zh: "从鼠标实时发射 3D 射线拾取世界对象路径、类名、距离、CFrame 与世界坐标，支持冻结采样。",
-        en: "Live 3D mouse raycast probe displaying target Instance path, class name, distance, CFrame, and world Vec3 with freeze toggle."
-      },
-      methods: [
-        { sig: "hasl_probe.enable(enabled?: boolean) -> boolean", zh: "开启或关闭 3D 射线探针", en: "Enable or disable the 3D spatial raycast probe" },
-        { sig: "hasl_probe.freeze(frozen?: boolean) -> boolean", zh: "冻结/解冻当前探针命中结果", en: "Freeze or unfreeze the currently targeted 3D hit" },
-        { sig: "hasl_probe.status() -> table", zh: "返回 {enabled, valid, frozen, path, class_name, distance, cframe, vec3}", en: "Return {enabled, valid, frozen, path, class_name, distance, cframe, vec3}" }
-      ]
-    },
-    {
-      id: "hasl-dumper",
-      name: "hasl_dumper",
-      tag: { zh: "3 方法 · 全游戏脚本异步导出", en: "3 Methods · Async Script Dumper" },
-      summary: {
-        zh: "后台多线程异步批量抓取并反编译全场景 LocalScript / ModuleScript，按目录树保存至磁盘。",
-        en: "Non-blocking background worker that decompiles and exports all game LocalScripts & ModuleScripts mirroring Roblox's hierarchy."
-      },
-      methods: [
-        { sig: "hasl_dumper.start(placeId?: number) -> (boolean, string?)", zh: "启动后台异步全游戏脚本导出", en: "Start asynchronous full-game script decompilation dump" },
-        { sig: "hasl_dumper.cancel()", zh: "取消正在执行的导出任务", en: "Cancel an in-progress dump job" },
-        { sig: "hasl_dumper.status() -> table", zh: "返回 {running, total, done, failed, ok, output_dir, message}", en: "Return {running, total, done, failed, ok, output_dir, message}" }
-      ]
-    }
-  ],
-
-  apiCategories: [
-    {
-      id: "cat-env",
-      group: "core",
-      title: { zh: "1. 环境与脚本执行", en: "1. Environment & Execution" },
-      items: [
-        { sig: "getgenv() -> table", aliases: ["getglobalenv"], zh: "返回执行器共享全局表（严格沙箱模式下自动代理到私有 Shadow Globals）", en: "Return shared executor global table (proxied to Shadow Globals in Strict Sandbox mode)" },
-        { sig: "getrenv() -> table", aliases: [], zh: "返回 Roblox 原生全局环境表", en: "Return Roblox's native global environment table" },
-        { sig: "getrenvglobal(name: string) -> any", aliases: [], zh: "直接从 Roblox 原生全局表读取键值", en: "Read a named key directly from Roblox's global environment" },
-        { sig: "getrenvshared() -> table", aliases: [], zh: "返回 Roblox 全局 shared 表", en: "Return Roblox's global shared table" },
-        { sig: "getfenv(target?: function | number) -> table", aliases: [], zh: "获取函数或栈层级环境表", en: "Get environment table of a function or stack level" },
-        { sig: "gettenv(thread?: thread) -> table", aliases: ["getthreadenv"], zh: "获取指定线程的全局环境表", en: "Get the global environment table of a thread" },
-        { sig: "getoriginalenv(instance?: Instance) -> table | userdata", aliases: [], unique: true, zh: "无参返回不可被 Hook 污染的干净冻结全局快照；传入 Instance 返回绕过元方法钩子的原生代理", en: "Returns a frozen, unhookable snapshot of clean globals; when given an Instance, returns a hook-bypassing proxy" },
-        { sig: "loadstring(source: string, chunkname?: string) -> (function | nil, string?)", aliases: [], zh: "编译 Luau 源码为可执行闭包", en: "Compile Luau source code into a callable closure" },
-        { sig: "dofile(path: string) -> ...any", aliases: [], zh: "读取并运行工作区脚本文件", en: "Load and immediately execute a Luau script from workspace" },
-        { sig: "identifyexecutor() -> (string, string)", aliases: ["getexecutorname", "getexecutorversion"], zh: "返回执行器名称与版本号", en: "Return executor name and version string" },
-        { sig: "getthreadidentity() -> number", aliases: ["getidentity", "getthreadcontext"], zh: "获取当前线程 Identity 权限等级（默认 8）", en: "Get current thread Roblox Identity level (default 8)" },
-        { sig: "setthreadidentity(level: number)", aliases: ["setidentity", "setthreadcontext"], zh: "设置当前线程 Identity 及对应 Capability 位", en: "Set current thread Identity level and capabilities" },
-        { sig: "queue_on_teleport(code: string)", aliases: ["queueonteleport"], zh: "添加跨服传送后自动执行的脚本", en: "Queue a script to run automatically after teleporting" },
-        { sig: "clearteleportqueue()", aliases: ["clear_teleport_queue", "clearqueueonteleport"], zh: "清空跨服传送脚本队列", en: "Clear all queued teleport scripts" },
-        { sig: "trampolinecall(fn: function, ...any) -> ...any", aliases: ["trampoline_call", "syn.trampoline_call"], unique: true, zh: "通过干净蹦床调用栈帧执行目标函数，隐藏执行器栈上下文", en: "Execute target function via a clean spoofed trampoline call frame" },
-        { sig: "secure_call(fn, targetScript, ...any) -> ...any", aliases: ["syn.secure_call"], zh: "在目标脚本上下文环境中安全调用函数", en: "Call a function under the simulated context of a target script" }
-      ]
-    },
-    {
-      id: "cat-closures",
-      group: "hooks",
-      title: { zh: "2. 闭包、Hook 与离线程钩子 (OTH)", en: "2. Closures, Hooks & Off-Thread Hooks" },
-      items: [
-        { sig: "iscclosure(fn) / islclosure(fn) / isnewcclosure(fn) -> boolean", aliases: [], zh: "检测 C 闭包 / Luau 闭包 / newcclosure 包装闭包", en: "Check whether a function is a C closure, Luau closure, or newcclosure wrapper" },
-        { sig: "isexecutorclosure(fn: function) -> boolean", aliases: ["checkclosure", "isourclosure"], zh: "判断函数是否由执行器创建", en: "Check if a closure was created by the executor" },
-        { sig: "checkcaller() -> boolean", aliases: [], zh: "判断当前调用是否来源于执行器线程", en: "Return true if invoked from an executor thread" },
-        { sig: "isourcallstack() / isexecutorthread(th?) -> boolean", aliases: ["isourthread"], zh: "检测调用栈或线程是否归属执行器", en: "Check whether the call stack or thread belongs to the executor" },
-        { sig: "islineinfo(fn: function) -> boolean", aliases: [], zh: "检查函数原型是否包含行号调试信息", en: "Check whether a Luau proto retains line debug info" },
-        { sig: "newcclosure(fn: function, debugname?: string) -> function", aliases: [], zh: "将 Luau 函数包装为可 yield 的 C 闭包", en: "Wrap a Luau function in a yieldable C closure" },
-        { sig: "newlclosure(fn: function) -> function", aliases: [], zh: "将任意函数包装为 Luau 闭包", en: "Wrap any function into a Luau closure" },
-        { sig: "clonefunction(fn: function) -> function", aliases: ["cloneclosure"], zh: "深度克隆闭包，克隆体不受原函数后续 hook 影响", en: "Deep-clone a closure so future hooks on the original do not affect the clone" },
-        { sig: "compareclosures(a, b) -> boolean", aliases: ["comparefunctions"], zh: "比较两个闭包是否指向同一底层原型/C 函数", en: "Compare whether two closures share the same underlying proto or C function" },
-        { sig: "protectclosure(fn: function) -> function", aliases: [], zh: "保护闭包禁止被后续 hookfunction 篡改", en: "Protect a closure against subsequent hookfunction overrides" },
-        { sig: "setstackhidden(fn, hidden) / isstackhidden(fn)", aliases: [], zh: "控制或查询函数是否在调用栈追踪中隐藏", en: "Hide or inspect stack-visibility flag on a function" },
-        { sig: "hookfunction(target, hook) -> function", aliases: ["hookfunc", "replaceclosure"], zh: "重定向目标函数至 hook，支持 L/C 全组合并登记至 hasl_hooks 账本", en: "Redirect target to hook (all L/C combinations) and record in hasl_hooks ledger" },
-        { sig: "restorefunction(target) / isfunctionhooked(target)", aliases: ["restorefunc", "restoreclosure", "is_function_hooked", "ishooked"], zh: "恢复被 Hook 函数或查询 Hook 状态", en: "Restore a hooked function or query its hook state" },
-        { sig: "hookmetamethod(obj, metamethod, hook) -> function", aliases: [], zh: "Hook 对象元表中的指定元方法（如 __namecall / __index）", en: "Hook a metamethod (__namecall, __index, __newindex, etc.) on an object's metatable" },
-        { sig: "hookproto(target, hook) / isprotohooked(target) / restoreproto(target)", aliases: [], unique: true, zh: "原型 (Proto*) 级入口重定向：对当前及未来所有同原型派生闭包生效", en: "Proto*-level entry redirect: applies to every existing and future closure instantiated from that proto" },
-        { sig: "hooksignal(signal, callback) / issignalhooked(signal) / restoresignal(signal)", aliases: [], unique: true, zh: "RBXScriptSignal 前置拦截器；callback(info, ...args) 返回 false 即抑制本次触发", en: "Pre-fire interceptor for RBXScriptSignal; return false from callback(info, ...args) to suppress firing" },
-        { sig: "filtergc(kind, options, returnOne?) -> table | any", aliases: [], zh: "按条件高速过滤 GC 中的 function 或 table", en: "High-speed structured GC filter for functions and tables" },
-        { sig: "oth.hook(target, hook) / oth.unhook(target)", aliases: ["syn.oth"], unique: true, zh: "Off-Thread Hook：在隔离线程中执行 Hook 回调，隐藏执行器调用栈", en: "Off-Thread Hook: runs hook callback on a separate thread to hide executor stack frames" },
-        { sig: "oth.is_hook_thread(th?) / oth.get_original_thread() / oth.get_root_callback(fn)", aliases: [], zh: "查询 OTH 线程身份、触发原线程与最底层原始回调", en: "Inspect OTH thread identity, original caller thread, and root unhooked callback" }
-      ]
-    },
-    {
-      id: "cat-mt-gc",
-      group: "debug",
-      title: { zh: "3. 元表与垃圾回收 (Metatable & GC)", en: "3. Metatables & GC" },
-      items: [
-        { sig: "getrawmetatable(obj) / setrawmetatable(obj, mt)", aliases: [], zh: "绕过 __metatable 锁直接读写对象真实元表", en: "Read or replace an object's real metatable bypassing __metatable locks" },
-        { sig: "isreadonly(t) / iswritable(t) / setreadonly(t, bool)", aliases: ["iswriteable", "makereadonly", "makewritable", "makewriteable"], zh: "读写表的只读（frozen）状态", en: "Inspect or toggle table read-only / frozen status" },
-        { sig: "getnamecallmethod() / setnamecallmethod(name: string)", aliases: [], zh: "在 __namecall 钩子内读取或篡改当前调用的方法名", en: "Get or rewrite the active method name inside a __namecall hook" },
-        { sig: "getgc(includeTables?: boolean) -> {any}", aliases: [], zh: "枚举 GC 中全部存活闭包（includeTables=true 时含表与 userdata）", en: "Enumerate live GC closures (and tables/userdata when includeTables is true)" },
-        { sig: "getreg() -> table", aliases: ["debug.getregistry"], zh: "返回底层 Lua Registry 表", en: "Return the underlying Lua Registry table" }
-      ]
-    },
-    {
-      id: "cat-debug",
-      group: "debug",
-      title: { zh: "4. Debug 自省与字节码检查器 (Inspector)", en: "4. Debug & Bytecode Inspector" },
-      items: [
-        { sig: "debug.getinfo(fnOrLevel) / debug.setinfo(fn, info)", aliases: ["getinfo"], zh: "读取/修改函数调试元数据（source / what / linedefined / nups / numparams / func 等）", en: "Inspect or edit function debug metadata (source, what, linedefined, nups, numparams, func)" },
-        { sig: "debug.getupvalues / getupvalue / setupvalue / setupvalues / getupvaluecount", aliases: ["getupvalues", "getupvalue", "setupvalue"], zh: "读写闭包 Upvalue 与数量统计", en: "Read, write, and count closure upvalues" },
-        { sig: "debug.getconstants / getconstant / setconstant / getconstantcount", aliases: ["getconstants", "getconstant", "setconstant"], zh: "读写 Luau 原型常量池", en: "Read, modify, and count Luau proto constants" },
-        { sig: "debug.getprotos / getproto(fn, idx, active?) / setproto / getprotosinfo", aliases: ["getprotos", "getproto"], zh: "读取/替换子原型；active=true 时从 GC 搜索活跃实例闭包", en: "Inspect or replace child protos; active=true searches GC for live instantiated closures" },
-        { sig: "debug.getstack / setstack / getstacksize / getlocal / setlocal", aliases: ["getstack", "setstack", "getlocal", "setlocal"], zh: "读写指定调用栈帧寄存器与局部变量", en: "Read or write stack registers and locals at a call-stack level" },
-        { sig: "debug.getcallstack(th?) / isvalidlevel(lvl) / getfenv / setfenv / getmetatable / setmetatable", aliases: [], zh: "调用栈检查与绕锁元表/环境访问", en: "Call-stack introspection and raw metatable/environment helpers" },
-        { sig: "debug.getsafeenv(th?) / setsafeenv / setname(fn, name) / isuntouched(fn)", aliases: [], zh: "控制 safeenv 优化标记、修改函数调试名与检测是否未被 Hook", en: "Toggle thread safeenv flag, rename function debugname, or verify untouched status" },
-        { sig: "getfunctionbytecode(fn) -> string", aliases: ["dumpbytecode"], unique: true, zh: "序列化函数原型为原始 Luau 字节码", en: "Serialize a Luau function proto into raw bytecode" },
-        { sig: "getfunctionhash(fn) -> string", aliases: [], zh: "计算函数字节码与结构指纹 SHA-384 哈希", en: "Compute SHA-384 fingerprint hash of a function's bytecode" },
-        { sig: "closureaddress(fn) / getclosureinfo(fn)", aliases: [], unique: true, zh: "获取闭包内存地址与完整原型内部结构摘要", en: "Get memory address and full internal proto/closure layout metadata" },
-        { sig: "getobjectreferences(obj) / getfunctionreferences(fn) -> {any}", aliases: [], unique: true, zh: "反向追踪 GC 中所有引用目标对象或函数的闭包与表", en: "Find all live GC tables and closures holding a reference to an object or function" }
-      ]
-    },
-    {
-      id: "cat-scripts",
-      group: "debug",
-      title: { zh: "5. 脚本与反编译器", en: "5. Scripts & Decompiler" },
-      items: [
-        { sig: "decompile(script | fn | bytecode) -> string", aliases: [], zh: "反编译 LocalScript / ModuleScript / 函数 / 原始或 RSB1 字节码", en: "Decompile LocalScripts, ModuleScripts, closures, or raw/RSB1 bytecode" },
-        { sig: "getscriptbytecode(script) -> string", aliases: ["dumpstring"], zh: "提取脚本解压后的标准 Luau 字节码", en: "Extract decompressed Luau bytecode from a script instance" },
-        { sig: "getscriptclosure(script) -> function", aliases: ["getscriptfunction"], zh: "将脚本字节码加载为可执行闭包（不立即运行）", en: "Load a script's bytecode as a callable closure without running it" },
-        { sig: "getsenv(script) / getmenv(module) -> table", aliases: [], zh: "获取运行中脚本或已加载 ModuleScript 的环境表", en: "Get runtime environment of a running script or loaded ModuleScript" },
-        { sig: "getscripthash(script) -> string", aliases: [], zh: "计算脚本字节码 SHA-384 哈希", en: "Compute SHA-384 hash of a script's bytecode" },
-        { sig: "getcallingscript() / getscriptthread(script) / getallthreads()", aliases: [], zh: "反查调用脚本、脚本关联线程与全部存活线程", en: "Inspect calling script, script's live thread, or all live Luau threads" },
-        { sig: "iscorescript(s) / getscriptname(s) / getscriptpath(s)", aliases: [], zh: "判断 CoreScript 及获取脚本名称与完整路径", en: "Check CoreScript status and retrieve script name or full path" }
-      ]
-    },
-    {
-      id: "cat-instances",
-      group: "core",
-      title: { zh: "6. 实例、缓存与反射", en: "6. Instances, Cache & Reflection" },
-      items: [
-        { sig: "gethui() -> Instance", aliases: ["get_hidden_gui"], zh: "返回抗游戏检测的隐藏 UI 容器", en: "Return the hidden executor GUI container" },
-        { sig: "getcustomasset(path, noCache?) / writecustomasset(path, data) -> string", aliases: ["getsynasset"], zh: "将工作区文件注册为 rbxasset:// 资产 URI", en: "Map a workspace file to a usable rbxasset:// content URI" },
-        { sig: "getinstances() / getnilinstances() -> {Instance}", aliases: [], zh: "枚举引擎中所有存活实例或 Parent==nil 实例", en: "Enumerate all live instances or unparented (nil) instances" },
-        { sig: "getscripts() / getmodules() / getloadedmodules(excludeCore?) / getrunningscripts()", aliases: [], zh: "枚举各类脚本与已加载模块", en: "Enumerate scripts, ModuleScripts, loaded modules, and running scripts" },
-        { sig: "isloadedmodule(m) / islocalsourcecontainer(i) / getscriptfromthread(th) / isnetworkowner(part)", aliases: ["getthreadscript"], zh: "模块状态、源码容器、线程反查与物理网络所有权判断", en: "Check loaded module state, source container, thread owner script, and BasePart network ownership" },
-        { sig: "getchildren(i) / getdescendants(i) / getinstancesbyclass(cls) / getroot(i)", aliases: [], zh: "原生层级遍历与按类名筛选", en: "Native hierarchy traversal and exact ClassName filtering" },
-        { sig: "cloneref(inst) / compareinstances(a, b)", aliases: ["clonereference"], zh: "创建同底层对象的独立 userdata 引用并支持底层等价比较", en: "Create a distinct userdata handle pointing to the same engine Instance and compare underlying identity" },
-        { sig: "cache.invalidate(i) / cache.iscached(i) / cache.replace(old, new) / cache.validate(i)", aliases: [], zh: "操作 Roblox Instance 桥接缓存", en: "Inspect, invalidate, replace, or validate Roblox's Instance bridge cache" },
-        { sig: "gethiddenproperty(i, prop) / sethiddenproperty(i, prop, val)", aliases: [], zh: "读写非脚本化/隐藏属性", en: "Read or write non-scriptable / hidden Instance properties" },
-        { sig: "isscriptable(i, prop) / setscriptable(i, prop, bool)", aliases: [], zh: "查询或动态开启属性的脚本可访问性", en: "Query or dynamically toggle a property's scriptable flag" },
-        { sig: "getproperties(i) / gethiddenproperties(i)", aliases: ["get_properties", "get_hidden_properties"], zh: "列出类的全部属性与隐藏属性名", en: "List all properties or hidden properties on an Instance's class" },
-        { sig: "getcallbackvalue(i, prop) / setcallbackvalue(i, prop, fn)", aliases: ["getcallbackmember", "set_callback_value", "setcallbackmember", "set_callback_member"], zh: "读写 OnInvoke / OnClientInvoke 等回调型成员", en: "Get or set callback properties such as BindableFunction.OnInvoke" },
-        { sig: "getsimulationradius() / setsimulationradius(r, maxR?)", aliases: [], zh: "读写本地玩家物理模拟半径", en: "Get or set LocalPlayer physics simulation radius" },
-        { sig: "getbspval(i, prop) / getpcd(meshPart)", aliases: ["getpcdprop"], zh: "读取 BinaryString 属性与 MeshPart 的 PhysicalConfigData", en: "Read BinaryString properties and MeshPart PhysicalConfigData" }
-      ]
-    },
-    {
-      id: "cat-interact",
-      group: "core",
-      title: { zh: "7. 场景交互", en: "7. Scene Interaction" },
-      items: [
-        { sig: "firetouchinterest(partA, partB, toggle: 0|1|bool)", aliases: [], zh: "触发 TouchStarted (0/false) 或 TouchEnded (1/true) 物理碰撞", en: "Simulate TouchStarted (0/false) or TouchEnded (1/true) between two BaseParts" },
-        { sig: "fireproximityprompt(prompt, amount?, skip?)", aliases: [], zh: "触发 ProximityPrompt 交互", en: "Trigger a ProximityPrompt interaction" },
-        { sig: "getproximitypromptduration(p) / setproximitypromptduration(p, sec)", aliases: [], zh: "读写 ProximityPrompt 按住时长", en: "Get or modify ProximityPrompt HoldDuration" },
-        { sig: "fireclickdetector(detector, distance?, eventName?)", aliases: [], zh: "触发 ClickDetector（支持 MouseClick / RightMouseClick / MouseHoverEnter / Leave）", en: "Fire ClickDetector events (MouseClick, RightMouseClick, MouseHoverEnter, MouseHoverLeave)" }
-      ]
-    },
-    {
-      id: "cat-signals",
-      group: "hooks",
-      title: { zh: "8. 信号与并行 Actor", en: "8. Signals & Parallel Actors" },
-      items: [
-        { sig: "getconnections(signal) / getconnection(signal, idx)", aliases: [], zh: "枚举信号连接代理（支持 .Function/.Enabled/.ForeignState/.Thread/:Fire/:Defer/:Enable/:Disable/:Disconnect）", en: "Enumerate signal connection proxies with .Function, .Enabled, .ForeignState, .Thread, :Fire, :Defer, :Enable, :Disable, :Disconnect" },
-        { sig: "firesignal(signal, ...any)", aliases: [], zh: "触发信号上全部已启用连接", en: "Fire all enabled connections bound to a signal" },
-        { sig: "disableconnection(c) / enableconnection(c) / isconnectionenabled(c)", aliases: [], zh: "控制单个信号连接的启停", en: "Disable, enable, or query an individual connection" },
-        { sig: "replicatesignal(signal, ...any) / cansignalreplicate(signal)", aliases: [], zh: "向服务端复制底层可同步信号及检测支持性", en: "Replicate supported engine signals to the server and query eligibility" },
-        { sig: "getsignalarguments(s) / getsignalargumentsinfo(s) / getsignalwhitelist()", aliases: ["getallreplicatesignals"], zh: "查询信号参数类型与可复制白名单", en: "Inspect signal parameter types and replicated signal whitelist" },
-        { sig: "Signal.new()", aliases: ["PsmSignal", "syn.signal"], zh: "纯 Luau 轻量自定义信号类", en: "Lightweight pure-Luau custom Signal class" },
-        { sig: "getactors() / getdeletedactors() / getactorthreads() / getactorfromthread(th) / getcurrentactor() / isparallel()", aliases: ["get_actors", "get_deleted_actors", "get_actor_threads", "get_actor_from_thread", "get_current_actor", "is_parallel"], zh: "并行 Actor 枚举、线程反查与并行态判断", en: "Inspect live/deleted Actors, parallel threads, and parallel execution state" },
-        { sig: "runonactor(actor, code, ...any) / runonthread(th, code, ...any)", aliases: ["run_on_actor", "run_on_thread"], zh: "将代码注入到指定并行 Actor VM 或目标线程中执行", en: "Execute Luau source inside a target parallel Actor VM or thread context" },
-        { sig: "createcommchannel() -> (id, BindableEvent) / getcommchannel(id)", aliases: ["create_comm_channel", "get_comm_channel"], zh: "创建与获取跨 Actor VM 通信频道", en: "Create or fetch cross-Actor communication channels" }
-      ]
-    },
-    {
-      id: "cat-fs",
-      group: "fs",
-      title: { zh: "9. 文件系统、异步 IO、目录监听与文件对话框", en: "9. Filesystem, Async IO, Watcher & Dialogs" },
-      items: [
-        { sig: "readfile / writefile / appendfile / isfile / isfolder / makefolder / delfile / delfolder / listfiles / loadfile", aliases: ["getfilecontents", "setfilecontents"], zh: "沙箱内标准工作区文件与目录操作", en: "Sandboxed workspace file and directory operations" },
-        { sig: "getfilesize(p) / getfileextension(p) / renamefile(old, new)", aliases: ["movefile"], zh: "文件大小、扩展名查询与重命名/移动", en: "Query file size/extension and rename or move workspace paths" },
-        { sig: "saveinstance(options?)", aliases: [], zh: "导出当前游戏或实例树为 .rbxl / .rbxm", en: "Serialize current place or instance hierarchy to .rbxl / .rbxm" },
-        { sig: "readfileasync / writefileasync / appendfileasync / loadfileasync", aliases: [], unique: true, zh: "非阻塞后台工作线程异步文件 IO（自动 yield 不卡帧）", en: "Non-blocking worker-thread async filesystem IO that yields cleanly without frame hitches" },
-        { sig: "DirectoryWatcher.new(path?) -> Watcher", aliases: [], unique: true, zh: "基于 Win32 ReadDirectoryChangesW 的实时目录监控（.OnChanged/.OnCreated/.OnDeleted/.OnRenamed/:Destroy）", en: "Native Win32 ReadDirectoryChangesW directory watcher with OnChanged/OnCreated/OnDeleted/OnRenamed signals" },
-        { sig: "openfiledialog / openfilesdialog / openfolderdialog / savefiledialog", aliases: [], unique: true, zh: "原生 Win32 COM 文件/文件夹对话框，返回受沙箱保护的 FileHandle/FolderHandle（:Read/:Write/:Append/:List/:MakeFolder/:Delete）", en: "Native Win32 COM file/folder pickers returning sandboxed FileHandle/FolderHandle objects" }
-      ]
-    },
-    {
-      id: "cat-net",
-      group: "net",
-      title: { zh: "10. HTTP、WebSocket 与 RakNet", en: "10. HTTP, WebSocket & RakNet" },
-      items: [
-        { sig: "request(options) -> {Success, StatusCode, StatusMessage, Headers, Body}", aliases: ["http_request", "http.request", "syn.request"], zh: "异步 HTTP/HTTPS 请求，内置指纹头与 GitHub 多源 CDN 故障转移", en: "Async HTTP/HTTPS client with fingerprint headers and automatic GitHub multi-CDN failover" },
-        { sig: "httpget(url, cache?) / httppost(url, body, contentType?)", aliases: ["HttpGet", "HttpGetAsync", "HttpPost", "HttpPostAsync"], zh: "快捷 GET / POST 请求", en: "Shorthand async GET and POST helpers" },
-        { sig: "getobjects(assetUrl) -> {Instance}", aliases: ["GetObjects"], zh: "加载 rbxassetid:// 资产对象", en: "Load rbxassetid:// asset instances" },
-        { sig: "WebSocket.connect(url, headers?) -> WSClient", aliases: ["websocket", "syn.websocket"], zh: "异步 ws:// / wss:// 客户端（:Send/:Close/.OnMessage/.OnClose）", en: "Async ws:// / wss:// client with :Send, :Close, .OnMessage, .OnClose" },
-        { sig: "raknet.add_send_hook / remove_send_hook / add_receive_hook / remove_receive_hook", aliases: ["addsendhook", "removesendhook", "addreceivehook", "removereceivehook"], unique: true, zh: "RakNet 底层收发包钩子，回调入参 RakNetPacket 支持 .PacketId/.Data/.Size/:SetData/:Block", en: "Intercept outgoing/incoming RakNet packets; RakNetPacket supports .PacketId, .Data, .Size, :SetData, :Block" },
-        { sig: "raknet.send / receive / is_enabled / block_packet / unblock_packet / is_packet_blocked / clear_blocks / get_packet_name", aliases: ["isenabled", "blockpacket", "unblockpacket", "ispacketblocked", "clearblocks", "getpacketname"], unique: true, zh: "RakNet 发包注入、按 Packet ID 全局屏蔽与包名查询", en: "Inject custom packets, block/unblock by Packet ID, and resolve packet names" }
-      ]
-    },
-    {
-      id: "cat-crypt",
-      group: "draw",
-      title: { zh: "11. 加密、编码与压缩", en: "11. Cryptography, Encoding & Compression" },
-      items: [
-        { sig: "crypt.encrypt(data, key, iv?, mode?) / crypt.decrypt(...)", aliases: ["syn.crypt.encrypt", "syn.crypt.decrypt"], zh: "AES 对称加解密，完整支持 CBC / ECB / CTR / GCM / CFB / CFB8 / OFB", en: "AES encryption/decryption supporting CBC, ECB, CTR, GCM, CFB, CFB8, and OFB" },
-        { sig: "crypt.hash(data, algo?) / crypt.hmac(data, key, algo?)", aliases: ["crypt.digest"], zh: "支持 sha1 / sha256 / sha384 / sha512 / sha3-224/256/384/512 / md5", en: "Cryptographic hashes and HMAC (SHA-1/256/384/512, SHA3-224/256/384/512, MD5)" },
-        { sig: "crypt.derive(secret, len?, salt?, iter?) / generatebytes(n) / generatekey() / random(n)", aliases: ["crypt.derivekey", "crypt.randomstring", "randomstring"], zh: "PBKDF2 密钥派生与 CSPRNG 随机数/密钥生成", en: "PBKDF2 key derivation and CSPRNG random byte/key generation" },
-        { sig: "crypt.base64encode / base64decode / crypt.hex.encode / decode", aliases: ["base64.encode", "base64.decode", "base64encode", "base64decode", "base64_encode", "base64_decode"], zh: "Base64 与 Hex 编解码", en: "Base64 and Hexadecimal encoding/decoding" },
-        { sig: "lz4compress(data) / lz4decompress(data, rawSize)", aliases: ["lz4_compress", "lz4_decompress"], zh: "LZ4 高速块压缩与解压", en: "Fast LZ4 block compression and decompression" },
-        { sig: "zstdcompress(data, level?) / zstddecompress(data)", aliases: ["zstd_compress", "zstd_decompress"], zh: "RFC 8878 标准 Zstandard 压缩与解压", en: "RFC 8878 compliant Zstandard compression and decompression" }
-      ]
-    },
-    {
-      id: "cat-drawing",
-      group: "draw",
-      title: { zh: "12. Drawing 与 DrawingImmediate 绘图", en: "12. Drawing & DrawingImmediate" },
-      items: [
-        { sig: "Drawing.new(\"Line\"|\"Text\"|\"Image\"|\"Circle\"|\"Square\"|\"Quad\"|\"Triangle\")", aliases: ["Drawing.Fonts"], zh: "保留模式原生 D3D11/ImGui GPU 渲染对象（Transparency: 1.0 不透明 / 0.0 透明）", en: "Retained-mode native D3D11/ImGui GPU primitives (Transparency: 1.0 opaque, 0.0 transparent)" },
-        { sig: "cleardrawcache() / isrenderobj(o) / getrenderproperty(o, p) / setrenderproperty(o, p, v)", aliases: [], zh: "渲染缓存清理与属性读写", en: "Clear draw cache and inspect/modify render object properties" },
-        { sig: "DrawingImmediate.GetPaint(zIndex?) -> Signal", aliases: ["DrawingImmediate.Fonts"], unique: true, zh: "零分配每帧立即模式渲染回调", en: "Zero-allocation per-frame D3D11 Present paint signal" },
-        { sig: "DrawingImmediate.{Line, Circle, FilledCircle, Rectangle, FilledRectangle, Triangle, FilledTriangle, Quad, FilledQuad, Text, OutlinedText}", aliases: [], unique: true, zh: "11 种高频 GPU 立即模式绘图原语", en: "11 high-frequency GPU immediate-mode drawing primitives" }
-      ]
-    },
-    {
-      id: "cat-misc",
-      group: "fs",
-      title: { zh: "13. 输入、控制台、对话框、正则、FFlags 与杂项", en: "13. Input, Console, Dialogs, Regex, FFlags & Misc" },
-      items: [
-        { sig: "mouse1click/press/release / mouse2click/press/release / mousemoveabs / mousemoverel / mousescroll", aliases: [], zh: "鼠标点击、移动与滚轮模拟", en: "Mouse button click/press/release, absolute/relative move, and scroll" },
-        { sig: "keypress / keyrelease / keyclick(vk | keyName | Enum.KeyCode)", aliases: ["keydown", "keyup", "keytap"], zh: "键盘模拟（同时兼容虚拟键码、键名字符串与 Enum.KeyCode）", en: "Keyboard simulation supporting VK codes, key name strings, and Enum.KeyCode" },
-        { sig: "rconsolecreate / destroy / show / hide / clear / print / info / warn / err / debug / input / settitle / printconsole", aliases: ["consolecreate", "consoledestroy", "rconsoleclose", "consoleprint", "rconsoleerror", "rconsolename"], zh: "独立彩色调试控制台与异步输入", en: "Dedicated colored debug console window with async input" },
-        { sig: "MessageBox.new({Title, Text, Buttons, Icon, Duration, Yield, Callback})", aliases: ["MessageBox.Icons", "messagebox"], unique: true, zh: "基于 Win32 TaskDialogIndirect 的原生富交互对话框（:Show/:Close/:OnChoice）", en: "Rich native Win32 TaskDialogIndirect dialog (:Show, :Close, :OnChoice)" },
-        { sig: "Regex.new(pattern) / Regex.Escape(str) -> :Match / :Matches / :Replace", aliases: [], unique: true, zh: "标准 ECMAScript 正则引擎", en: "Standard ECMAScript regular expression engine" },
-        { sig: "getfflag(name) / setfflag(name, val) / getfflagtype(name)", aliases: ["getfastflag", "get_fflag", "setfastflag", "set_fflag", "getfastflagtype"], zh: "动态读写 Roblox 进程内存 FastFlag", en: "Read and modify live Roblox FastFlags in process memory" },
-        { sig: "getrendersteppedlist() / isrbxactive() / setclipboard / getclipboard / gethwid / getfpscap / setfpscap", aliases: ["isgameactive", "iswindowactive", "toclipboard", "setrbxclipboard", "getdeviceid", "getclientid"], zh: "RenderStep 列表、窗口焦点、剪贴板、硬件指纹与帧率上限控制", en: "RenderStep callback list, window focus, clipboard, HWID, and FPS cap control" }
-      ]
-    },
-    {
-      id: "cat-compat",
-      group: "compat",
-      title: { zh: "14. 经典兼容层 (syn.* / bit.*) 与原生 UI 保护", en: "14. Classic Compatibility (syn.* / bit.*) & Native UI Protection" },
-      items: [
-        { sig: "protect_gui(gui) / unprotect_gui(gui) / is_protected_gui(gui)", aliases: ["syn.protect_gui", "syn.unprotect_gui", "syn.is_protected_gui"], unique: true, zh: "C++ 底层 GUI 隐身保护，抗游戏脚本常规遍历", en: "Native C++ GUI stealth protection hidden from game traversal checks" },
-        { sig: "protectinstance(i) / unprotectinstance(i) / issecuredinstance(i) / createsecurefolder(name?, parent?)", aliases: ["setsecureinstance", "setnormalinstance"], unique: true, zh: "任意实例与隐身 Folder 容器的原生 C++ 保护", en: "Native C++ protection for arbitrary instances and hidden secure Folder containers" },
-        { sig: "syn.{request, crypt, protect_gui, queue_on_teleport, secure_call, trampoline_call, websocket, signal, oth, ...}", aliases: [], zh: "常驻 Synapse 兼容层，无需显式开关", en: "Always-on Synapse compatibility namespace" },
-        { sig: "bit.{badd, bsub, bmul, bdiv, band, bor, bxor, bnot, lshift, rshift, arshift, rol, ror, bswap, tohex, tobit, bpopcount}", aliases: [], zh: "完整 17 函数 BitOp 位运算库（同时导出至全局）", en: "Complete 17-function BitOp library (also exported globally)" }
-      ]
+      "bit": 128,
+      "hex": "0x80",
+      "name": "WriteGlobals",
+      "en": "Write to real _G / getgenv()",
+      "zh": "写入共享 _G / getgenv()"
     }
   ]
 };
